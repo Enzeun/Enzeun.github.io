@@ -133,16 +133,3 @@ h2,h3{scroll-margin-top:72px}
   figure,.pdr,table{break-inside:avoid}
   .g2{grid-template-columns:1fr 1fr}
 }
-
-/* 구조도 (인라인 SVG, 테마 색을 그대로 따름) */
-.arch svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:4px;background:var(--bg);font-family:inherit}
-.arch .bx rect{fill:var(--surface);stroke:var(--ink);stroke-width:1}
-.arch .bx text{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle}
-.arch .bx text.cd{font-family:Consolas,"D2Coding",ui-monospace,monospace;font-size:12.5px;font-weight:400;fill:var(--mute)}
-.arch .ln{stroke:var(--ink);stroke-width:1.2}
-.arch .ah{fill:var(--ink)}
-.arch .lbl{fill:var(--ink);font-size:12.5px}
-.arch .nt{fill:var(--mute);font-size:11.5px}
-.arch .db{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 3}
-.arch .dt{fill:var(--ink);font-size:12.5px}
-.arch tspan.cd{font-family:Consolas,"D2Coding",ui-monospace,monospace;fill:var(--mute)}
