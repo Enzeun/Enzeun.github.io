@@ -52,7 +52,35 @@
 
 <section>
 <h2>2. 구조</h2>
-<figure><img src="../assets/nomorepotion-architecture.png" alt="포션 흐름과 상태 시스템 구조도" loading="lazy"><figcaption>보라 = 포션 흐름, 청록 = 상태 시스템. 상태 시스템은 제조 실패 확률로 제작에 영향을 주고, 포션은 버프·디버프로 상태에 영향을 줍니다.</figcaption></figure>
+<figure class="arch">
+<svg viewBox="0 0 760 392" role="img" aria-label="NoMorePotion 한 판의 순환 구조: 조합, 보관, 폭발, 버프와 디버프, 생존 상태가 다시 조합으로 이어짐">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+<text x="380" y="16" class="lbl" text-anchor="middle">월드 오브젝트 파괴 → 재료</text>
+<line x1="380" y1="24" x2="380" y2="54" class="ln" marker-end="url(#ah)"/>
+<g class="bx"><rect x="20" y="56" width="200" height="66"/><text x="120" y="84">① 조합</text><text x="120" y="106" class="cd">PotionCrafter</text></g>
+<g class="bx"><rect x="280" y="56" width="200" height="66"/><text x="380" y="84">② 보관</text><text x="380" y="106" class="cd">TeamInventoryState</text></g>
+<g class="bx"><rect x="540" y="56" width="200" height="66"/><text x="640" y="84">③ 던지기 · 마시기</text><text x="640" y="106" class="cd">PotionExplosion</text></g>
+<line x1="220" y1="89" x2="278" y2="89" class="ln" marker-end="url(#ah)"/>
+<line x1="480" y1="89" x2="538" y2="89" class="ln" marker-end="url(#ah)"/>
+<text x="380" y="142" class="nt" text-anchor="middle">마스터 검증 → 전원 적용</text>
+<text x="630" y="142" class="nt" text-anchor="end">맞은 쪽에서 한 번만 적용</text>
+<line x1="640" y1="122" x2="640" y2="214" class="ln" marker-end="url(#ah)"/>
+<text x="652" y="178" class="lbl">범위 안 대상</text>
+<g class="bx"><rect x="540" y="216" width="200" height="66"/><text x="640" y="244">④ 버프 · 디버프</text><text x="640" y="266" class="cd">BuffContainer</text></g>
+<g class="bx"><rect x="20" y="216" width="200" height="66"/><text x="120" y="244">⑤ 생존 상태</text><text x="120" y="266" class="cd">SurviveStatusManager</text></g>
+<line x1="540" y1="249" x2="222" y2="249" class="ln" marker-end="url(#ah)"/>
+<text x="380" y="240" class="lbl" text-anchor="middle">체온 · 정신력 · 수분 · 포만감 증감</text>
+<text x="380" y="270" class="nt" text-anchor="middle">구간이 바뀔 때만 이벤트</text>
+<line x1="120" y1="216" x2="120" y2="124" class="ln" marker-end="url(#ah)"/>
+<text x="132" y="166" class="lbl">정신력 → 함정 확률</text>
+<text x="120" y="302" class="nt" text-anchor="middle">환경 지역(EnvironmentZone)도 입력</text>
+<rect x="20" y="326" width="720" height="50" class="db"/>
+<text x="36" y="349" class="lbl">데이터</text>
+<text x="96" y="349" class="dt">기획 시트(CSV) → <tspan class="cd">ItemDatabaseWindow</tspan> → ScriptableObject 약 180개</text>
+<text x="96" y="367" class="nt" text-anchor="start">포션 · 재료 · 월드 오브젝트 · 함정 키워드 · 상태 효과. ①~⑤ 모두 이 데이터를 읽음</text>
+</svg>
+<figcaption>한 판의 순환. 포션 효과가 생존 상태를 바꾸고, 낮아진 정신력이 다음 제작의 함정 확률을 올립니다. 상자 아래 글씨는 실제 클래스 이름입니다.</figcaption>
+</figure>
 </section>
 
 <section>
