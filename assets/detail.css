@@ -136,3 +136,7 @@ h2,h3{scroll-margin-top:72px}
 
 /* 요약 위 안내 문장 */
 .hint{color:var(--mute);font-size:.9rem;margin:-12px 0 12px}
+
+/* 화면에서는 트레일러 영상을 보여 주고, 인쇄(PDF)에서는 iframe 대신 커버 이미지를 보여 줌 */
+.cover.po{display:none}
+@media print{.cover.po{display:block}}
