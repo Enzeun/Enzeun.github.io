@@ -259,6 +259,7 @@ document.addEventListener('DOMContentLoaded',updateThemeBtn);
   <article class="proj feature">
     <div class="media" aria-label="NoMorePotion 화면">
       <figure><img src="assets/nomorepotion-cover.jpg" alt="NoMorePotion 타이틀"><figcaption>NoMorePotion 타이틀</figcaption></figure>
+      <figure><img src="assets/nomorepotion-trap-shake.gif" data-thumb="assets/nomorepotion-trap-shake-thumb.jpg" alt="함정 포션 흔들어 확인하기" loading="lazy"><figcaption>직접 기획한 함정 포션. 같은 포션이라도 흔들어 봐야 함정인지 알 수 있습니다.</figcaption></figure>
       <figure><img src="assets/nomorepotion-spawn-sync.gif" data-thumb="assets/nomorepotion-spawn-sync-thumb.jpg" alt="자동 배치 오브젝트 동기화" loading="lazy"><figcaption>시드 하나로 모든 기기가 같은 배치를 계산하고, 다른 플레이어가 깬 오브젝트의 재료가 내 인벤토리에 반영됩니다.</figcaption></figure>
       <figure><img src="assets/nomorepotion-explosion.gif" data-thumb="assets/nomorepotion-explosion-thumb.jpg" alt="포션 폭발 동기화" loading="lazy"><figcaption>다른 플레이어가 던진 포션. 대미지는 맞은 기기에서 한 번만 적용합니다.</figcaption></figure>
       <figure><img src="assets/nomorepotion-inventory.gif" data-thumb="assets/nomorepotion-inventory-thumb.jpg" alt="공용 인벤토리 동기화" loading="lazy"><figcaption>두 사람이 동시에 옮겨도 공용 인벤토리 개수가 양쪽에서 같습니다.</figcaption></figure>
@@ -271,6 +272,7 @@ document.addEventListener('DOMContentLoaded',updateThemeBtn);
       <p>기획자가 쉽게 수정할 수 있는 ScriptableObject 생성 툴을 만들었습니다. 포션 효과 재료 등 새로운 추가효과들도 코드 수정 없이 데이터로 추가할 수 있도록 설계했습니다.</p>
       <ul>
         <li>담당: 기획, 데이터, 아이템, 생존 상태, 버프/디버프, 인벤토리·월드 오브젝트 동기화</li>
+        <li>직접 기획한 핵심 재미 <b>함정 포션</b>: 정신력이 낮으면 제작이 실패해 숨은 키워드(13종)가 붙고, 흔들어 보거나 터지기 전까지 모름</li>
         <li>팀 인벤토리·바닥 재료를 마스터가 검증한 뒤 동기화</li>
         <li>포션 폭발은 "맞은 쪽이 적용" 규칙으로 중복 대미지 방지 (2클라이언트 확인)</li>
         <li>방장 시드 하나로 오브젝트 3000개 배치를 모든 기기에서 똑같이 계산</li>
