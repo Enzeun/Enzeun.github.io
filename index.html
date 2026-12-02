@@ -178,6 +178,8 @@ function savePdf(landscape){
   try{window.print()}catch(e){}
 }
 window.addEventListener('afterprint',function(){var s=document.getElementById('page-orient');if(s)s.textContent='';});
+// 전화번호는 HTML 원문에 두지 않음: 크롤러가 소스를 긁어 가므로 CSS로 숨기는 것만으로는 막히지 않음. 인쇄(PDF) 직전에만 조립해 넣음
+window.addEventListener('beforeprint',function(){var d=document.getElementById('tel');if(d&&!d.textContent)d.textContent=['010','7375','9122'].join('-');});
 
 // 다크/라이트 전환: 고른 값은 이 브라우저에만 저장. 저장된 값이 없으면 시스템 설정을 따름
 (function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -210,8 +212,8 @@ document.addEventListener('DOMContentLoaded',updateThemeBtn);
     <p class="role">게임 클라이언트 프로그래머</p>
     <dl class="contact">
       <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 2.9-7 4.5-7-4.5V17h14z"/></svg>이메일</dt><dd>khuynjun123@naver.com</dd>
-      <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>전화</dt><dd>010-7375-9122</dd>
-      <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>주소</dt><dd>경기도 용인시 기흥구</dd>
+      <dt class="po"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg>전화</dt><dd class="po" id="tel"></dd>
+      <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>주소</dt><dd>경기도 용인시</dd>
       <dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2v4L12 21l7-3.8v-4L12 17z"/></svg>학력</dt><dd>한양대학교 기계공학부 졸업</dd>
       <dt class="po"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</dt><dd class="po"><a href="https://github.com/Enzeun" target="_blank" rel="noopener">github.com/Enzeun</a></dd>
       <dt class="po"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></svg>유튜브</dt><dd class="po"><a href="https://www.youtube.com/@G_Enzeun" target="_blank" rel="noopener">언즌</a> · <a href="https://www.youtube.com/@Dev_Enzeun" target="_blank" rel="noopener">개발하는언즌</a></dd>
