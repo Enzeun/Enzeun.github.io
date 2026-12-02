@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoMorePotion | 김현준 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/detail.css?v=20261130">
-<link rel="stylesheet" href="../assets/gallery.css">
+<link rel="stylesheet" href="../assets/detail.css?v=20261202">
+<link rel="stylesheet" href="../assets/gallery.css?v=20261202">
 <link rel="stylesheet" href="../assets/link-icons.css">
-<script src="../assets/gallery.js" defer></script>
-<script src="../assets/detail.js" defer></script>
+<script src="../assets/gallery.js?v=20261202" defer></script>
+<script src="../assets/detail.js?v=20261202" defer></script>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -37,18 +37,26 @@
 </header>
 
 <section>
-<h2>1. 요약</h2>
+<h2>1. 핵심 3가지</h2>
+<p class="hint">시간이 없으면 이 세 가지만 보시면 됩니다. 각 항목을 누르면 해당 설명으로 이동합니다.</p>
 <div class="tablewrap"><table class="strengths">
 <thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
 <tbody>
-<tr><td>함정 포션 기획·구현 (게임의 킥)</td><td>정신력 → 제작 실패 확률 → 숨은 키워드 13종. 흔들어야 확인, 키워드는 폭발 순간에만 전송</td><td>같은 포션도 한 병씩 정체가 다르고, <b>날아가는 동안 어느 기기에서도 알 수 없음</b></td></tr>
-<tr><td>Profiler로 할당 측정·제거</td><td>조합 조회 키의 박싱을 Profiler로 측정 후 <code>IEquatable&lt;T&gt;</code> 구현</td><td>10만 회 조회 <b>할당 300,059건 / 6.9MB</b> → 조회가 할당 원인 목록에서 사라짐</td></tr>
+<tr><td><a href="#trap">함정 포션 기획·구현</a></td><td>정신력 → 제작 실패 확률 → 숨은 키워드 13종. 흔들어야 확인, 키워드는 폭발 순간에만 전송</td><td>같은 포션도 한 병씩 정체가 다르고, <b>날아가는 동안 어느 기기에서도 알 수 없음</b></td></tr>
+<tr><td><a href="#inventory">인벤토리 마스터 검증</a></td><td>요청 → 마스터 검증 → 전원 적용, 규칙 코드를 네트워크와 분리한 순수 C#</td><td>보관 장소 5종을 한 경로로 동기화, 에디터 시뮬레이션 72개 + PUN 오프라인 40개 통과</td></tr>
+<tr><td><a href="#seed-bug">시드 배치 트러블슈팅</a></td><td>OBT 멀티에서만 오브젝트가 안 맞고 안 주워짐. 오류 로그 없음 → 두 화면 비교로 시드 불일치 발견</td><td>온라인 방 프로퍼티 반영 순서가 원인. <b>WorldSeed 한 곳 수정</b>, 2클라이언트에서 같은 배치 확인</td></tr>
+</tbody></table></div>
+<details class="more"><summary>그 밖의 성과 5가지</summary>
+<div class="tablewrap"><table class="strengths">
+<thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><a href="#perf">Profiler로 할당 측정·제거</a></td><td>조합 조회 키의 박싱을 Profiler로 측정 후 <code>IEquatable&lt;T&gt;</code> 구현</td><td>10만 회 조회 <b>할당 300,059건 / 6.9MB</b> → 조회가 할당 원인 목록에서 사라짐</td></tr>
 <tr><td>기획 시트 → SO 생성</td><td>기획 시트(CSV) → SO 일괄 생성, 효과 문장 자동 해석</td><td>SO 약 180개 생성, <b>효과 276개 해석 실패 0건</b></td></tr>
 <tr><td>모듈 조립식 효과</td><td>효과를 클래스가 아닌 모듈 조립(<code>[SerializeReference]</code>)으로 설계</td><td>새 데이터 종류 추가 시 <b>에디터 수정 11줄</b></td></tr>
-<tr><td>규칙 코드와 네트워크 분리</td><td>인벤토리·월드 오브젝트 규칙을 순수 C#으로 분리</td><td>에디터 시뮬레이션 72개 + PUN 오프라인 40개 통과, CBT 싱글과 OBT 온라인에 같은 코드 사용</td></tr>
 <tr><td>포션 폭발 동기화</td><td>내 플레이어는 각 기기, 몬스터·월드 오브젝트는 방장이 적용</td><td>온라인 2클라이언트에서 <b>중복 대미지 없음</b></td></tr>
 <tr><td>시드 기반 오브젝트 배치</td><td>배치를 시드 하나로 모든 기기가 계산</td><td>위치 메시지 없이 <b>월드 오브젝트 3000개 배치 일치</b></td></tr>
 </tbody></table></div>
+</details>
 </section>
 
 <section>
@@ -105,7 +113,7 @@
 
 <h3>② 생존 상태와 환경 지역</h3>
 <p>체온·정신력·수분·포만감을 독립 매니저로 두고, 구간이 <b>실제로 바뀔 때만</b> 이벤트를 보냅니다. 맵의 환경 지역(더위·추위·어둠)에 들어서면 그 즉시 체온과 정신력이 변합니다.</p>
-<figure><img src="../assets/nomorepotion-environment.gif" alt="환경 지역 발판 시연 4분할" loading="lazy"><figcaption>환경 지역 4분할: Hot(체온↑) · Cold(체온↓) · Dim(정신력↓) · Dark(정신력 빠르게↓). 빨간 박스가 변하는 수치입니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-environment-thumb.jpg" data-video="../assets/nomorepotion-environment.mp4" alt="환경 지역 발판 시연 4분할" loading="lazy"><figcaption>환경 지역 4분할: Hot(체온↑) · Cold(체온↓) · Dim(정신력↓) · Dark(정신력 빠르게↓). 빨간 박스가 변하는 수치입니다.</figcaption></figure>
 <details class="more"><summary>자세히</summary>
 <ul>
 <li>값은 0~100 정수, 변경은 <code>Increase / Decrease / Reset</code>만 가능하고 모두 구간 판정을 거침</li>
@@ -128,11 +136,11 @@
 </ul>
 </details>
 
-<h3>④ 함정 포션: 터지기 전까지 모른다 (직접 기획) · 조합 · 폭발</h3>
+<h3 id="trap">④ 함정 포션: 터지기 전까지 모른다 (직접 기획) · 조합 · 폭발</h3>
 <p>제가 기획한 이 게임의 핵심 재미입니다. 정신력이 낮을수록 제작이 실패할 확률이 오르고, 실패한 포션에는 <b>숨은 키워드(13종)</b>가 붙습니다. 겉모습은 원래 포션과 같아서 손에 들고 <b>R로 흔들어 봐야</b> 알 수 있고, 팀원에게 던져 주는 순간에는 받는 쪽도 모릅니다. 키워드 중에는 회복·빠른발·공격력 증가처럼 <b>오히려 좋은 것</b>도 섞여 있어, 단순한 벌칙이 아니라 도박이 됩니다.</p>
 <p>낮아진 정신력이 함정을 만들고, 함정 포션이 다시 생존 상태를 흔들어서 생존 시스템과 포션이 하나의 순환으로 묶입니다. 마시기는 "내 위치에서 폭발"로 처리해 마시기·던지기와 함정 키워드가 모두 같은 폭발 경로를 씁니다.</p>
-<figure><img src="../assets/nomorepotion-trap-shake.gif" alt="양손의 포션을 흔들자 왼손 포션에만 함정 키워드가 표시되고, 마시자 폭발하는 장면" loading="lazy"><figcaption>R을 누르는 동안 양손 포션을 흔들면 이름과 숨은 함정 키워드가 나타납니다. 똑같은 퍽퍽 포션(소)이지만 왼손 병에만 키워드가 붙은 함정 포션이고, 손을 떼면 다시 숨겨집니다.</figcaption></figure>
-<figure><img src="../assets/nomorepotion-combine-hint.gif" alt="조합 짝 재료 강조" loading="lazy"><figcaption>조합 칸에 재료를 하나 올리면 함께 조합할 수 있는 재료에 체크가 붙고, 두 칸이 차면 결과 포션과 성공 확률이 미리 보입니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-trap-shake-thumb.jpg" data-video="../assets/nomorepotion-trap-shake.mp4" alt="양손의 포션을 흔들자 왼손 포션에만 함정 키워드가 표시되고, 마시자 폭발하는 장면" loading="lazy"><figcaption>R을 누르는 동안 양손 포션을 흔들면 이름과 숨은 함정 키워드가 나타납니다. 똑같은 퍽퍽 포션(소)이지만 왼손 병에만 키워드가 붙은 함정 포션이고, 손을 떼면 다시 숨겨집니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-combine-hint-thumb.jpg" data-video="../assets/nomorepotion-combine-hint.mp4" alt="조합 짝 재료 강조" loading="lazy"><figcaption>조합 칸에 재료를 하나 올리면 함께 조합할 수 있는 재료에 체크가 붙고, 두 칸이 차면 결과 포션과 성공 확률이 미리 보입니다.</figcaption></figure>
 <details class="more"><summary>자세히</summary>
 <ul>
 <li>같은 포션도 함정 여부가 달라 SO가 아닌 <code>PotionInstance</code>로 한 개씩 보관</li>
@@ -146,7 +154,7 @@
 </ul>
 </details>
 
-<h3>⑤ 인벤토리 동기화 (PUN 2)</h3>
+<h3 id="inventory">⑤ 인벤토리 동기화 (PUN 2)</h3>
 <p>공용 인벤 · 개인 10칸(퀵슬롯) · 창고 · 시체 상자 · 바닥 재료를 모두 같은 방식으로 다룹니다. 경로가 하나뿐이라 보관 장소가 늘어도 동기화 코드는 늘지 않았습니다.</p>
 <ul class="flow">
 <li><div class="box"><b>요청</b><span>요청 번호 포함</span></div></li>
@@ -154,8 +162,8 @@
 <li><div class="box"><b>전원 적용</b><span>사본 버전 +1</span></div></li>
 </ul>
 <div class="media">
-<figure><img src="../assets/nomorepotion-inventory.gif" data-thumb="../assets/nomorepotion-inventory-thumb.jpg" alt="공용 인벤토리 동기화" loading="lazy"><figcaption>공용 인벤 (P1 화면, 오른쪽 아래 P2): 두 사람이 동시에 옮겨도 공용 개수(31 → 28)는 양쪽에서 같이 바뀌고, 개인 칸은 각자 유지됩니다.</figcaption></figure>
-<figure><img src="../assets/nomorepotion-corpse.gif" data-thumb="../assets/nomorepotion-corpse-thumb.jpg" alt="시체 상자 동기화" loading="lazy"><figcaption>시체 상자 (3명 방): P3가 쓰러진 자리의 상자를 P1·P2가 열면 같은 내용이 보이고, 꺼내기도 모두에게 반영됩니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-inventory-thumb.jpg" data-video="../assets/nomorepotion-inventory.mp4" alt="공용 인벤토리 동기화" loading="lazy"><figcaption>공용 인벤 (P1 화면, 오른쪽 아래 P2): 두 사람이 동시에 옮겨도 공용 개수(31 → 28)는 양쪽에서 같이 바뀌고, 개인 칸은 각자 유지됩니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-corpse-thumb.jpg" data-video="../assets/nomorepotion-corpse.mp4" alt="시체 상자 동기화" loading="lazy"><figcaption>시체 상자 (3명 방): P3가 쓰러진 자리의 상자를 P1·P2가 열면 같은 내용이 보이고, 꺼내기도 모두에게 반영됩니다.</figcaption></figure>
 </div>
 <details class="more"><summary>자세히</summary>
 <ul>
@@ -221,7 +229,7 @@ private bool ValidateDisassemble(InventoryCommand request, ref InventoryCommand 
 <tr><td>몬스터 · 월드 오브젝트</td><td>방장만</td></tr>
 <tr><td>남의 플레이어</td><td>적용 안 함 (피격 연출만 근사 재생)</td></tr>
 </tbody></table></div>
-<figure><img src="../assets/nomorepotion-explosion.gif" alt="포션 폭발 동기화" loading="lazy"><figcaption>P2가 조준해 던지면(주황 원 = 범위) P1 화면에서도 터지고, 대미지는 P1 기기가 한 번만 적용합니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-explosion-thumb.jpg" data-video="../assets/nomorepotion-explosion.mp4" alt="포션 폭발 동기화" loading="lazy"><figcaption>P2가 조준해 던지면(주황 원 = 범위) P1 화면에서도 터지고, 대미지는 P1 기기가 한 번만 적용합니다.</figcaption></figure>
 <details class="more"><summary>자세히</summary>
 <ul>
 <li>RPC에는 위치, 포션 ID, 함정 키워드, 던진 사람의 공격력 배율만 담음</li>
@@ -276,7 +284,7 @@ private static bool TryPrepareTarget(Collider collider, PotionTargetScope scope,
 <h3>⑦ 월드 오브젝트 자동 배치</h3>
 <p>방장은 <b>시드 하나</b>만 공유하고, 각 기기가 같은 규칙으로 배치를 계산합니다. 네트워크 번호도 계산 순서로 정해 모든 기기에서 같은 번호가 같은 오브젝트를 가리킵니다. 소진된 오브젝트는 일정 시간 뒤 리스폰되며, 타이머도 방장 한 곳에만 둡니다.</p>
 <div class="media">
-<figure><img src="../assets/nomorepotion-spawn-sync.gif" data-thumb="../assets/nomorepotion-spawn-sync-thumb.jpg" alt="자동 배치 오브젝트 소진 동기화" loading="lazy"><figcaption>P2(오른쪽 아래)가 자동 배치된 선인장을 깨고 재료를 주우면, P1의 공용 인벤에 그 재료가 바로 들어옵니다. 두 화면에 같은 오브젝트가 같은 자리에 있습니다.</figcaption></figure>
+<figure><img src="../assets/nomorepotion-spawn-sync-thumb.jpg" data-video="../assets/nomorepotion-spawn-sync.mp4" alt="자동 배치 오브젝트 소진 동기화" loading="lazy"><figcaption>P2(오른쪽 아래)가 자동 배치된 선인장을 깨고 재료를 주우면, P1의 공용 인벤에 그 재료가 바로 들어옵니다. 두 화면에 같은 오브젝트가 같은 자리에 있습니다.</figcaption></figure>
 <figure><img src="../assets/nomorepotion-spawn-preview-a.png" alt="배치 미리보기 시드 12345" loading="lazy"><figcaption>에디터 미리보기 · 시드 12345</figcaption></figure>
 <figure><img src="../assets/nomorepotion-spawn-preview-b.png" alt="배치 미리보기 시드 12123" loading="lazy"><figcaption>에디터 미리보기 · 시드 12123</figcaption></figure>
 </div>
@@ -373,7 +381,7 @@ public struct PotionRecipeSet : IEquatable&lt;PotionRecipeSet&gt;
 <li>해결: 배치 계산이 끝나면 지역 콜라이더를 끔. 이후 환경 지역은 처음부터 콜라이더 없이 구현</li>
 </ul>
 </details>
-<details class="more"><summary>OBT 빌드 멀티에서만 월드 오브젝트가 맞지도, 주워지지도 않음</summary>
+<details class="more" id="seed-bug"><summary>OBT 빌드 멀티에서만 월드 오브젝트가 맞지도, 주워지지도 않음</summary>
 <ul>
 <li>싱글은 정상이고 오류 로그도 없음 → 두 화면을 비교하니 <b>방장과 클라이언트의 배치 자체가 다름</b> = 시드가 다름</li>
 <li>원인: 게임 시작 직전 방장이 시드를 방 프로퍼티에 올리고 같은 프레임에 씬을 전환하도록 바뀜. 온라인의 <code>SetCustomProperties</code>는 서버를 거쳐 돌아와야 <b>보낸 방장 자신에게도</b> 반영되는데(오프라인은 즉시), 씬 로딩 중에는 메시지 처리가 멈춰 방장만 새 시드를 읽지 못하고 다른 시드로 배치함. 클라이언트는 씬 전환 전에 받아 정상</li>

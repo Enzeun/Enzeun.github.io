@@ -7,7 +7,7 @@
 .media:not(.ready) > figure:first-child{display:block}
 
 .media .stage{position:relative;aspect-ratio:16/9;background:#111;border-radius:4px;overflow:hidden;cursor:zoom-in;touch-action:pan-y}
-.media .stage img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.media .stage img,.media .stage video{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
 .media .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:20px;line-height:38px;text-align:center;cursor:pointer;opacity:.85;padding:0}
 .media .nav:hover,.media .nav:focus-visible{opacity:1;background:rgba(0,0,0,.8)}
 .media .prev{left:8px}
@@ -21,12 +21,12 @@
 .media .th:hover{opacity:.9}
 .media .th.on{opacity:1;border-color:var(--link,var(--accent,#1d4f91))}
 .media .th{position:relative}
-.media .th.gif::after{content:"GIF";position:absolute;left:3px;bottom:3px;font-size:.6rem;line-height:1.4;color:#fff;background:rgba(0,0,0,.65);padding:0 3px;border-radius:2px}
+.media .th.gif::after{content:"영상";position:absolute;left:3px;bottom:3px;font-size:.6rem;line-height:1.4;color:#fff;background:rgba(0,0,0,.65);padding:0 3px;border-radius:2px}
 
 /* 크게 보기 */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;flex-direction:column;padding:48px 64px}
 .lb.open{display:flex}
-.lb img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
+.lb img,.lb video{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain}
 .lb p{color:#ddd;font-size:.9rem;margin:12px 0 0;text-align:center}
 .lb button{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;border-radius:50%;width:44px;height:44px;font-size:22px;line-height:44px;padding:0}
 .lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.25)}
@@ -41,7 +41,10 @@
 }
 
 /* 단독 이미지: 누르면 크게 보기 */
-img.zoomable{cursor:zoom-in}
-img.zoomable:focus-visible{outline:2px solid var(--link,var(--accent,#1d4f91));outline-offset:3px}
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:2px solid var(--link,var(--accent,#1d4f91));outline-offset:3px}
 /* 상세 페이지 본문 안 갤러리 간격 */
 main .media{margin:0 0 20px}
+
+/* hidden 속성이 위의 display:block 보다 우선하도록 (이미지/영상 전환에 사용) */
+.media [hidden],.lb [hidden]{display:none!important}

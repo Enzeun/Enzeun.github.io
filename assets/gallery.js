@@ -2,8 +2,12 @@
 // 1) <div class="media"> 안의 <figure>들을 큰 화면 1장 + 썸네일 목록으로 바꿉니다.
 //    - 이전/다음 버튼, 썸네일 클릭, 좌우 방향키, 스와이프로 넘기기
 //    - 큰 화면을 누르면 전체 화면으로 크게 보기
-//    - img 에 data-thumb 가 있으면 썸네일은 그 이미지를 쓰고, 원본(GIF 등)은 선택했을 때만 불러옵니다.
+//    - img 에 data-thumb 가 있으면 썸네일은 그 이미지를 씁니다.
+//    - img 에 data-video 가 있으면 img 는 정지 화면(포스터)이고, 선택했을 때만 그 영상(mp4)을 반복 재생합니다.
+//      GIF 대신 mp4 를 쓰는 이유: 같은 장면이 5~10배 작아서 모바일에서 첫 화면이 가벼움.
+//      스크립트가 없거나 인쇄할 때는 img(정지 화면)가 그대로 보입니다.
 // 2) .media 밖에 있는 <main> 안의 단독 figure 이미지도 누르면 크게 보기로 엽니다.
+//    data-video 가 있는 단독 figure 는 화면에 보일 때만 영상을 불러와 재생합니다.
 (function () {
   'use strict';
 
@@ -31,10 +35,43 @@
     return {
       src: src,
       thumb: img.getAttribute('data-thumb') || src,
+      video: img.getAttribute('data-video') || '',
       alt: img.getAttribute('alt') || '',
-      cap: cap ? cap.textContent : '',
-      gif: /\.gif$/i.test(src)
+      cap: cap ? cap.textContent : ''
     };
+  }
+
+  // 반복 재생용 영상 요소. muted + playsinline 이어야 모바일에서도 자동 재생됩니다.
+  function makeVideo() {
+    var v = el('video');
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.hidden = true;
+    return v;
+  }
+
+  // 항목이 영상이면 video 를, 아니면 img 를 보여 줍니다.
+  function showMedia(img, video, it) {
+    if (it.video) {
+      img.hidden = true;
+      video.hidden = false;
+      video.poster = it.src;
+      video.setAttribute('aria-label', it.alt);
+      if (video.getAttribute('src') !== it.video) video.src = it.video;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});   // 자동 재생이 막혀도 포스터는 보이므로 무시
+    } else {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();   // 이전 영상 다운로드를 멈춤
+      video.hidden = true;
+      img.hidden = false;
+      img.src = it.src;
+      img.alt = it.alt;
+    }
   }
 
   // ---- 크게 보기 ----
@@ -44,7 +81,7 @@
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', '크게 보기');
-    lb.append(el('img'), el('p'),
+    lb.append(el('img'), makeVideo(), el('p'),
       navButton('x', '닫기', '×'), navButton('lp', '이전', '‹'), navButton('ln', '다음', '›'));
     document.body.appendChild(lb);
 
@@ -63,9 +100,7 @@
 
   function renderLightbox() {
     var items = lbOwner.items, i = lbOwner.index(), it = items[i];
-    var img = lb.querySelector('img');
-    img.src = it.src;
-    img.alt = it.alt;
+    showMedia(lb.querySelector('img'), lb.querySelector('video'), it);
     var many = items.length > 1;
     lb.querySelector('p').textContent = (many ? (i + 1) + ' / ' + items.length + (it.cap ? ' · ' : '') : '') + it.cap;
     lb.querySelector('.lp').hidden = !many;
@@ -90,6 +125,7 @@
   function closeLightbox() {
     if (!lb || !lbOwner) return;
     lb.classList.remove('open');
+    lb.querySelector('video').pause();
     document.body.style.overflow = '';
     if (lbOwner.focusBack) lbOwner.focusBack.focus();
     lbOwner = null;
@@ -104,7 +140,8 @@
     var stage = el('div', 'stage');
     var main = el('img');
     main.draggable = false;
-    stage.appendChild(main);
+    var mainVideo = makeVideo();
+    stage.append(main, mainVideo);
     var count = el('span', 'count');
     stage.appendChild(count);
     stage.appendChild(el('span', 'zoom', '눌러서 크게 보기'));
@@ -119,7 +156,7 @@
     var cap = el('p', 'cap');
     var strip = el('div', 'strip');
     items.forEach(function (it, i) {
-      var b = el('button', 'th' + (it.gif ? ' gif' : ''));
+      var b = el('button', 'th' + (it.video ? ' gif' : ''));
       b.type = 'button';
       b.setAttribute('aria-label', (i + 1) + '번째 보기: ' + (it.cap || it.alt));
       var t = el('img');
@@ -141,8 +178,7 @@
     function show(i, scrollStrip) {
       cur = (i + items.length) % items.length;
       var it = items[cur];
-      main.src = it.src;
-      main.alt = it.alt;
+      showMedia(main, mainVideo, it);
       cap.textContent = it.cap;
       count.textContent = (cur + 1) + ' / ' + items.length;
       Array.prototype.forEach.call(strip.children, function (b, j) {
@@ -196,10 +232,40 @@
   }
 
   // ---- 단독 이미지: 누르면 크게 보기 ----
+  // 단독 영상: img(포스터)를 video 로 바꾸고, 화면 근처에 오면 불러와 재생, 벗어나면 멈춥니다.
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.getAttribute('src')) v.src = v.dataset.src;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      } else {
+        v.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' }) : null;
+
+  function toInlineVideo(img, it) {
+    var v = makeVideo();
+    v.hidden = false;
+    v.poster = it.src;
+    v.preload = 'none';
+    v.className = img.className;
+    v.setAttribute('aria-label', it.alt);
+    v.dataset.src = it.video;
+    img.replaceWith(v);
+    if (io) io.observe(v);
+    else { v.src = it.video; v.autoplay = true; }
+    return v;
+  }
+
   function makeZoomable(figure) {
     var img = figure.querySelector('img');
     if (!img || img.closest('a')) return;   // 링크 안의 이미지는 링크 동작을 유지
-    var owner = { items: [readItem(figure)], index: function () { return 0; }, step: function () {}, focusBack: img };
+    var item = readItem(figure);
+    if (item.video) img = toInlineVideo(img, item);
+    var owner = { items: [item], index: function () { return 0; }, step: function () {}, focusBack: img };
     img.classList.add('zoomable');
     img.tabIndex = 0;
     img.setAttribute('role', 'button');

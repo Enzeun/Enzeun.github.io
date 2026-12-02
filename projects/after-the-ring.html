@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>After the Ring | 김현준 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/detail.css?v=20261130">
-<link rel="stylesheet" href="../assets/gallery.css">
+<link rel="stylesheet" href="../assets/detail.css?v=20261202">
+<link rel="stylesheet" href="../assets/gallery.css?v=20261202">
 <link rel="stylesheet" href="../assets/link-icons.css">
-<script src="../assets/gallery.js" defer></script>
-<script src="../assets/detail.js" defer></script>
+<script src="../assets/gallery.js?v=20261202" defer></script>
+<script src="../assets/detail.js?v=20261202" defer></script>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -129,7 +129,7 @@ private void OnDestroy()
 <li><code>OnEyesClosed</code> / <code>OnEyesOpened</code> 이벤트로, 시야가 가려진 순간에 다음 로직(텔레포트)이 실행되도록 분리했습니다.</li>
 <li><b>Teleport</b>: 요청(<code>TeleportTrigger</code>)과 처리(<code>TeleportManager</code>)를 나누고, 이동 중에는 <code>DragRigidbody</code>를 꺼서 물리 간섭으로 위치가 틀어지지 않게 했습니다.</li>
 </ul>
-<figure class="narrow"><img src="../assets/afterthering-eyeblink.gif" alt="Eye Blink Controller" loading="lazy"><figcaption>눈 감기 → 유지 → 눈 뜨기</figcaption></figure>
+<figure class="narrow"><img src="../assets/afterthering-eyeblink-thumb.jpg" data-video="../assets/afterthering-eyeblink.mp4" alt="Eye Blink Controller" loading="lazy"><figcaption>눈 감기 → 유지 → 눈 뜨기</figcaption></figure>
 
 <h3>④ 이벤트 후 문을 닫고 잠그기</h3>
 <p>문이 열려 있으면 닫힘 애니메이션 종료 이벤트를 한 번만 구독한 뒤 문을 닫고, 닫힘이 끝나면 잠근 다음 <code>OnFinished</code>로 다음 이벤트를 연결합니다. 애니메이션이 끝나기 전에 잠기는 문제와 리스너 중복 등록을 막았습니다.</p>

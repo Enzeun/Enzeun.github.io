@@ -56,3 +56,21 @@
   }, { passive: true });
   update();
 })();
+
+// 주소의 #id 가 접힌 <details> 안(또는 그 자체)을 가리키면 펼친 뒤 그 위치로 이동합니다.
+// 닫힌 details 안의 대상으로는 브라우저가 이동만 하고 내용을 열지 않기 때문입니다.
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (!target) return;
+    var d = target.closest('details');
+    if (!d || d.open) return;
+    d.open = true;
+    target.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openTarget);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openTarget);
+  else openTarget();
+})();

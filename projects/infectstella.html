@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Infectstella | 김현준 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/detail.css?v=20261130">
-<link rel="stylesheet" href="../assets/gallery.css">
+<link rel="stylesheet" href="../assets/detail.css?v=20261202">
+<link rel="stylesheet" href="../assets/gallery.css?v=20261202">
 <link rel="stylesheet" href="../assets/link-icons.css">
-<script src="../assets/gallery.js" defer></script>
-<script src="../assets/detail.js" defer></script>
+<script src="../assets/gallery.js?v=20261202" defer></script>
+<script src="../assets/detail.js?v=20261202" defer></script>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -127,10 +127,10 @@ public void RPC_SyncGold(int syncedGold)
 <li>랭킹은 <code>OrderByChild("earnedGold").LimitToLast(n)</code>으로 상위 n개를 받아 내림차순으로 정렬하고, 등록은 마스터만 수행해 중복 등록을 막았습니다.</li>
 </ul>
 <div class="media">
-<figure><img src="../assets/infectstella-init.gif" alt="Firebase 사용자 초기화" loading="lazy"><figcaption>Firebase 사용자 초기화</figcaption></figure>
+<figure><img src="../assets/infectstella-init-thumb.jpg" data-video="../assets/infectstella-init.mp4" alt="Firebase 사용자 초기화" loading="lazy"><figcaption>Firebase 사용자 초기화</figcaption></figure>
 <figure><img src="../assets/infectstella-ranking.webp" alt="Firebase 랭킹 연동" loading="lazy"><figcaption>랭킹 확인</figcaption></figure>
-<figure><img src="../assets/infectstella-nickname.gif" alt="닉네임 변경" loading="lazy"><figcaption>닉네임 변경</figcaption></figure>
-<figure><img src="../assets/infectstella-menu.gif" alt="FSM 기반 메뉴 전환" loading="lazy"><figcaption>FSM 기반 메뉴 전환</figcaption></figure>
+<figure><img src="../assets/infectstella-nickname-thumb.jpg" data-video="../assets/infectstella-nickname.mp4" alt="닉네임 변경" loading="lazy"><figcaption>닉네임 변경</figcaption></figure>
+<figure><img src="../assets/infectstella-menu-thumb.jpg" data-video="../assets/infectstella-menu.mp4" alt="FSM 기반 메뉴 전환" loading="lazy"><figcaption>FSM 기반 메뉴 전환</figcaption></figure>
 </div>
 
 <h3>④ 로비와 대기실</h3>
@@ -195,10 +195,10 @@ for (int i = roomContents.Count - 1; i &gt;= 0; i--)
 <div class="media">
 <figure><img src="../assets/infectstella-lobby.webp" alt="로비 방 목록 동기화" loading="lazy"><figcaption>방 목록 동기화</figcaption></figure>
 <figure><img src="../assets/infectstella-room.webp" alt="방 생성" loading="lazy"><figcaption>방 생성과 대기실 입장</figcaption></figure>
-<figure><img src="../assets/infectstella-master.gif" alt="자동 방장 변경" loading="lazy"><figcaption>방장이 나가면 자동으로 방장 변경</figcaption></figure>
-<figure><img src="../assets/infectstella-enterleave.gif" alt="플레이어 입장과 퇴장" loading="lazy"><figcaption>플레이어 입장·퇴장 반영</figcaption></figure>
-<figure><img src="../assets/infectstella-color.gif" alt="플레이어 색 변경" loading="lazy"><figcaption>플레이어 색 변경</figcaption></figure>
-<figure><img src="../assets/infectstella-ready.gif" alt="플레이어 준비 및 시작" loading="lazy"><figcaption>준비 완료 후 시작</figcaption></figure>
+<figure><img src="../assets/infectstella-master-thumb.jpg" data-video="../assets/infectstella-master.mp4" alt="자동 방장 변경" loading="lazy"><figcaption>방장이 나가면 자동으로 방장 변경</figcaption></figure>
+<figure><img src="../assets/infectstella-enterleave-thumb.jpg" data-video="../assets/infectstella-enterleave.mp4" alt="플레이어 입장과 퇴장" loading="lazy"><figcaption>플레이어 입장·퇴장 반영</figcaption></figure>
+<figure><img src="../assets/infectstella-color-thumb.jpg" data-video="../assets/infectstella-color.mp4" alt="플레이어 색 변경" loading="lazy"><figcaption>플레이어 색 변경</figcaption></figure>
+<figure><img src="../assets/infectstella-ready-thumb.jpg" data-video="../assets/infectstella-ready.mp4" alt="플레이어 준비 및 시작" loading="lazy"><figcaption>준비 완료 후 시작</figcaption></figure>
 </div>
 
 <h3>⑤ 게임 진행 FSM · 감염 · 정산</h3>
@@ -247,8 +247,8 @@ public void RegisterPlayerData(int actorNr, PlayerDataObserver playerDataObserve
 
 <h3>⑥ UI 시청각 피드백</h3>
 <div class="media">
-<figure><img src="../assets/infectstella-button.gif" alt="버튼 피드백" loading="lazy"><figcaption>버튼 크기 변화와 흔들림, 효과음</figcaption></figure>
-<figure><img src="../assets/infectstella-chat.gif" alt="채팅 피드백" loading="lazy"><figcaption>채팅 입력 흔들림과 수신음, 자동 스크롤</figcaption></figure>
+<figure><img src="../assets/infectstella-button-thumb.jpg" data-video="../assets/infectstella-button.mp4" alt="버튼 피드백" loading="lazy"><figcaption>버튼 크기 변화와 흔들림, 효과음</figcaption></figure>
+<figure><img src="../assets/infectstella-chat-thumb.jpg" data-video="../assets/infectstella-chat.mp4" alt="채팅 피드백" loading="lazy"><figcaption>채팅 입력 흔들림과 수신음, 자동 스크롤</figcaption></figure>
 </div>
 </section>
 
