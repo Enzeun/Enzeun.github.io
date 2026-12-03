@@ -170,7 +170,8 @@ footer{padding-top:28px;padding-bottom:48px;color:var(--mute);font-size:.85rem}
   .noprint,details{display:none!important}
   .contact dt.po{display:flex}
   .contact dd.po{display:block}
-  footer{padding:8px 0 0}
+  /* 이름·이메일은 1페이지 상단에 이미 있음. 가로 인쇄에서 푸터 한 줄만 마지막 페이지로 넘어가 빈 페이지가 생겨서 숨김 */
+  footer{display:none}
 }
 </style>
 <style id="page-orient"></style>
@@ -344,7 +345,7 @@ document.addEventListener('DOMContentLoaded',updateThemeBtn);
   <div class="job" style="grid-template-columns:1fr">
     <div>
       <div class="t"><h3>VR Painting</h3><small>2023.01 ~ 2023.03 · 구미 어린이 과학 체험관 납품</small></div>
-      <p>VR을 처음 써 보는 아이들을 위한 3D 드로잉 체험 시뮬레이션 입니다. 컨트롤러 궤적으로 공간에 그림을 그리고, 색을 칠할 수 있습니다.</p>
+      <p>VR을 처음 써 보는 아이들을 위한 3D 드로잉 체험 시뮬레이션입니다. 컨트롤러 궤적으로 공간에 그림을 그리고, 색을 칠할 수 있습니다.</p>
     </div>
   </div>
   <p class="links"><a href="https://app.notion.com/p/414372a69eaa81e1beb7d7ad5213970a" target="_blank" rel="noopener">브릴라 경력 상세 (Notion)</a></p>
