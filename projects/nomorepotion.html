@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoMorePotion | 김현준 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/detail.css?v=20261203b">
+<link rel="stylesheet" href="../assets/detail.css?v=20261203c">
 <link rel="stylesheet" href="../assets/gallery.css?v=20261202">
 <link rel="stylesheet" href="../assets/link-icons.css">
 <script src="../assets/gallery.js?v=20261202" defer></script>
@@ -44,7 +44,7 @@
 <div class="tablewrap"><table class="strengths">
 <thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
 <tbody>
-<tr><td><a href="#trap">함정 포션 기획·구현</a></td><td>정신력 → 제작 실패 확률 → 숨은 키워드 13종. 흔들어야 확인, 키워드는 폭발 순간에만 전송</td><td>같은 포션도 한 병씩 정체가 다르고, <b>날아가는 동안 어느 기기에서도 알 수 없음</b></td></tr>
+<tr><td><a href="#trap">함정 포션 기획·구현</a></td><td>정신력 → 제작 실패 확률 → 숨은 키워드 13종. 키워드도 포션과 같은 <a href="#modules">효과 부품</a>으로 조립. 흔들어야 확인, 키워드는 폭발 순간에만 전송</td><td>같은 포션도 한 병씩 정체가 다르고, <b>날아가는 동안 어느 기기에서도 알 수 없음</b></td></tr>
 <tr><td><a href="#inventory">인벤토리 마스터 검증</a></td><td>요청 → 마스터 검증 → 전원 적용, 규칙 코드를 네트워크와 분리한 순수 C#</td><td>보관 장소 5종을 한 경로로 동기화, 에디터 시뮬레이션 72개 + PUN 오프라인 40개 통과</td></tr>
 <tr><td><a href="#seed-bug">시드 배치 트러블슈팅</a></td><td>OBT 멀티에서만 오브젝트가 안 맞고 안 주워짐. 오류 로그 없음 → 두 화면 비교로 시드 불일치 발견</td><td>온라인 방 프로퍼티 반영 순서가 원인. <b>WorldSeed 한 곳 수정</b>, 2클라이언트에서 같은 배치 확인</td></tr>
 </tbody></table></div>
@@ -54,7 +54,7 @@
 <tbody>
 <tr><td><a href="#perf">Profiler로 할당 측정·제거</a></td><td>조합 조회 키의 박싱을 Profiler로 측정 후 <code>IEquatable&lt;T&gt;</code> 구현</td><td>10만 회 조회 <b>할당 300,059건 / 6.9MB</b> → 조회가 할당 원인 목록에서 사라짐</td></tr>
 <tr><td>기획 시트 → SO 생성</td><td>기획 시트(CSV) → SO 일괄 생성, 효과 문장 자동 해석</td><td>SO 약 180개 생성, <b>효과 276개 해석 실패 0건</b></td></tr>
-<tr><td>모듈 조립식 효과</td><td>효과를 클래스가 아닌 모듈 조립(<code>[SerializeReference]</code>)으로 설계</td><td>새 데이터 종류 추가 시 <b>에디터 수정 11줄</b></td></tr>
+<tr><td><a href="#modules">모듈 조립식 효과</a></td><td>포션·함정 키워드·버프/디버프를 효과 부품 10종의 조합(<code>[SerializeReference]</code>)으로 설계</td><td>새 포션·함정·디버프는 <b>코드 수정 없이</b> 부품 조합으로 추가</td></tr>
 <tr><td>포션 폭발 동기화</td><td>내 플레이어는 각 기기, 몬스터·월드 오브젝트는 방장이 적용</td><td>온라인 2클라이언트에서 <b>중복 대미지 없음</b></td></tr>
 <tr><td>시드 기반 오브젝트 배치</td><td>배치를 시드 하나로 모든 기기가 계산</td><td>위치 메시지 없이 <b>월드 오브젝트 3000개 배치 일치</b></td></tr>
 </tbody></table></div>
@@ -99,7 +99,7 @@
 <h2>3. 핵심 구현</h2>
 
 <h3>① 기획자용 데이터 툴</h3>
-<p>Odin 에디터 창에서 SO를 만들고 고치며, 기획 시트(CSV)를 읽어 SO를 한꺼번에 생성한다. 효과 문장("불 속성 대미지 250", "수분 + 5%")은 규칙 기반으로 효과 모듈로 바뀌고, 276개 중 실패 0건이었다.</p>
+<p>Odin 에디터 창에서 SO를 만들고 고치며, 기획 시트(CSV)를 읽어 SO를 한꺼번에 생성한다. 효과 문장("불 속성 대미지 250", "수분 + 5%")은 규칙 기반으로 <a href="#modules">효과 부품(③)</a>으로 바뀌고, 276개 중 실패 0건이었다.</p>
 <div class="media">
 <figure><img src="../assets/nomorepotion-tool-view.png" alt="아이템 데이터 관리자: 포션 SO 조회" loading="lazy"><figcaption><b>SO 조회</b>: 시트의 효과 문장이 모듈 4개(체력 −700 · 수분 −20% · 포만감 +10% · 정신력 −10%)로 변환된 결과다.</figcaption></figure>
 <figure><img src="../assets/nomorepotion-tool-create.png" alt="아이템 데이터 관리자: 포션 SO 생성" loading="lazy"><figcaption><b>SO 생성</b>: 종류 6개를 고르면 ID가 자동으로 채워지고 <code>{ID}.asset</code>으로 저장된다.</figcaption></figure>
@@ -168,9 +168,35 @@ public struct PotionRecipeSet : IEquatable&lt;PotionRecipeSet&gt;
 </ul>
 </details>
 
-<h3>③ 버프/디버프 효과 시스템</h3>
-<p>효과 하나 = SO 하나 + 조립식 모듈(수치 보정 · 체력 증감 · 주기 행동 · 제조 실패 확률). 기획이 드롭다운으로 모듈을 조립하므로 효과를 추가할 때 프로그래머가 필요 없다.</p>
-<details class="more"><summary>자세히</summary>
+<h3 id="modules">③ 효과 모듈 구조 (포션 · 함정 · 버프 공통)</h3>
+<p>포션, 함정 키워드, 버프/디버프를 각각 따로 만들지 않고 <b>효과 부품 10종을 조합하는 하나의 구조</b>로 설계했다. 포션과 함정 키워드는 같은 포션 효과 부품을 쓰고, 그중 "상태 부여" 부품이 버프/디버프 SO로 이어진다. 기획 시트의 효과 문장도 이 부품으로 자동 변환된다(①).</p>
+<div class="compose" role="figure" aria-label="효과 모듈 구조 예시">
+<p class="compose-lead">효과 부품 = 한 가지 일만 하는 작은 데이터. 포션·함정·버프는 이 부품을 골라 담은 목록이다. <span class="compose-ex">(실제 게임 데이터 예시)</span></p>
+<div class="so">
+<div class="so-h"><span class="so-tag">포션</span>으랏차 포션 (소)</div>
+<div class="parts"><span class="part p-status">상태 부여 · 튼튼이 20% · 120초</span><span class="part p-gauge">게이지 · 수분 +5%</span><span class="part p-gauge">게이지 · 포만감 +5%</span></div>
+<div class="so so-sub">
+<div class="so-h"><span class="so-tag">버프</span>튼튼이</div>
+<div class="parts"><span class="part p-mod">수치 보정 · 공격력</span></div>
+<p class="so-note">↑ "상태 부여" 부품이 가리키는 버프. 세기(20%)와 시간(120초)은 포션 쪽 값을 쓰므로, 같은 버프를 여러 포션이 다른 세기로 재사용함</p>
+</div>
+</div>
+<div class="so">
+<div class="so-h"><span class="so-tag">함정 키워드</span>건조</div>
+<div class="parts"><span class="part p-gauge">게이지 · 수분 −25%</span></div>
+<p class="so-note">포션과 <b>똑같은 "게이지" 부품</b>을 재사용. 함정용 코드가 따로 없음</p>
+</div>
+<div class="catalog">
+<div><b>포션·함정이 쓰는 부품 6종</b><span>체력 · 게이지 · 상태 부여 · 마을 귀환 · 재해 소환 · 오브젝트 대미지</span></div>
+<div><b>버프/디버프가 쓰는 부품 4종</b><span>수치 보정 · 체력 증감 · 주기 행동 · 제조 실패 확률</span></div>
+</div>
+</div>
+<dl class="pdr">
+<dt>문제</dt><dd>포션·함정 키워드·디버프가 계속 늘어나는데, 종류마다 클래스를 만들면 기획이 바뀔 때마다 프로그래머가 필요함.</dd>
+<dt>판단</dt><dd>효과를 클래스가 아닌 부품 리스트(<code>[SerializeReference]</code>)로 표현하고, 부품은 데이터만 갖게 함. SO는 여러 곳이 함께 쓰는 공유 데이터라 런타임 로직을 넣지 않고, 적용은 네트워크 권한과 대상을 아는 쪽(<code>PotionEffectApplier</code>, <code>BuffContainer</code>)이 맡음.</dd>
+<dt>결과</dt><dd>새 포션·함정 키워드·디버프는 기존 부품 조합만으로 추가되어 코드 수정이 없음. 새로운 종류의 동작이 필요할 때만 부품 클래스와 처리 분기를 추가함.</dd>
+</dl>
+<details class="more"><summary>자세히 (버프/디버프 런타임)</summary>
 <ul>
 <li>런타임 <code>BuffContainer</code>: 중첩 정책(Unique / RefreshDuration / Stackable), 곱연산 배율 캐싱, 건 주체(<code>source</code>) 기록으로 여러 출처의 같은 디버프가 서로 지우지 않음</li>
 <li>생존 상태 구간이 바뀌면 <b>새 목록에 없는 효과만 제거, 없는 효과만 적용</b> → 유지되는 효과의 주기 타이머가 초기화되지 않음</li>
