@@ -172,9 +172,10 @@ private void WaitForAnimation()
 <h3>Objective 완료가 중복으로 발생</h3>
 <figure class="narrow"><img src="../assets/afterthering-objective.webp" alt="Objective 중복 완료 문제" loading="lazy"><figcaption>문제 재현: 목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생</figcaption></figure>
 <dl class="pdr">
+<dt>문제</dt><dd>목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생함.</dd>
 <dt>원인</dt><dd>완료 처리 과정에 Objective / SubObjective의 완료 상태 검증이 없었음.</dd>
-<dt>해결</dt><dd>완료 상태를 먼저 확인해 건너뛰고, 전체 SubObjective가 완료되었을 때만 완료 이벤트를 발생시킴.</dd>
 <dt>판단</dt><dd>상태 검증은 <code>ObjectiveManager</code> 내부 처리 순서 안에 있어야 해서, 이 프로젝트에서 유일하게 <b>원본을 직접 수정</b>함. 수정 위치 4곳에 <code>// [ENZEUN 추가]</code> 주석을 남겨, 프레임워크를 업데이트할 때 추적할 수 있게 함.</dd>
+<dt>해결</dt><dd>완료 상태를 먼저 확인해 건너뛰고, 전체 SubObjective가 완료되었을 때만 완료 이벤트를 발생시킴.</dd>
 </dl>
 <pre class="solo"><code>if (data.IsCompleted.Value) return;        // [ENZEUN 추가] 완료된 목표는 건너뛰기
 ...
@@ -194,10 +195,10 @@ if (subData.IsCompleted.Value) continue;   // [ENZEUN 추가] 이미 완료된 �
 <li><div class="box"><b>UHFPS 입력 해제</b><span>자막의 잠금을 덮어씀</span></div></li>
 </ul>
 <dl class="pdr">
-<dt>현상</dt><dd>아이템 살펴보기(Examine)가 끝나자마자 자막이 시작되면, 자막이 건 입력 잠금이 풀려 버림.</dd>
+<dt>문제</dt><dd>아이템 살펴보기(Examine)가 끝나자마자 자막이 시작되면, 자막이 건 입력 잠금이 풀려 버림.</dd>
 <dt>원인</dt><dd>여러 시스템이 같은 플레이어 입력 상태를 따로 바꾸면서, 실행 순서에 따라 Examine 종료의 "잠금 해제"가 자막의 "잠금"을 덮어씀.</dd>
+<dt>판단</dt><dd>프레임워크의 입력 구조를 바꾸는 근본 해결은 출시 일정 안에서 위험이 더 컸음. 그래서 <b>임시 해결</b>임을 알고 실행 순서만 분리하기로 선택함.</dd>
 <dt>해결</dt><dd>프레임워크의 입력 제어는 건드리지 않고, 자막 시작을 <code>UniTask.Delay</code>로 늦춰 실행 순서를 분리함.</dd>
-<dt>판단</dt><dd>근본 해결이 아닌 <b>임시 해결</b>임을 알고 선택함. 출시 일정 안에서 프레임워크의 입력 구조를 바꾸는 위험이 더 컸음.</dd>
 </dl>
 <pre class="solo"><code>await UniTask.Delay(TimeSpan.FromSeconds(delayBeforeSubtitles),
                     cancellationToken: token);</code></pre>

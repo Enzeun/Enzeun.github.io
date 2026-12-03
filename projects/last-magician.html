@@ -157,7 +157,7 @@ private void PlayNextSkill()
 <h2>4. 트러블슈팅</h2>
 <h3>빌드에서만 초기 UI가 표시되지 않음</h3>
 <dl class="pdr">
-<dt>현상</dt><dd>에디터에서는 정상인데, 빌드에서는 첫 씬 진입 시 UI가 표시되지 않고 진행이 멈춤.</dd>
+<dt>문제</dt><dd>에디터에서는 정상인데, 빌드에서는 첫 씬 진입 시 UI가 표시되지 않고 진행이 멈춤.</dd>
 <dt>원인</dt><dd>초기화 과정과 UI 출력 시점이 겹침.</dd>
 <dt>해결</dt><dd>첫 화면을 검은 화면으로 유지 → 초기화 완료 → Fade In 순서로 고정함. <code>Start()</code>에서 코루틴을 시작해 대기(<code>waitOnefSec</code>) 후 <code>InitializeBattle()</code>을 호출하고, 초기화가 끝난 다음에 <code>FadeDarkImage(0.5f)</code>로 Fade In함.</dd>
 <dt>교훈</dt><dd>에디터와 빌드는 초기화 순서가 다를 수 있으므로, "화면을 보여 주는 시점"을 초기화 완료 뒤로 명시해야 함.</dd>

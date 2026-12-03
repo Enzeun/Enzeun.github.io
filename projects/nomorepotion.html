@@ -40,7 +40,7 @@
 
 <section>
 <h2>1. 핵심 3가지</h2>
-<p class="hint">시간이 없으면 이 세 가지만 보면 된다. 각 항목을 누르면 해당 설명으로 이동한다.</p>
+<p class="hint">시간이 없다면 이 세 가지만 확인. 항목을 누르면 해당 설명으로 이동.</p>
 <div class="tablewrap"><table class="strengths">
 <thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
 <tbody>
@@ -114,7 +114,7 @@
 </details>
 <h4 class="ts" id="perf">트러블슈팅 · Profiler로 조합식 조회 할당 제거</h4>
 <dl class="pdr">
-<dt>현상</dt><dd>포션 조합식을 10만 회 조회하면 힙 할당이 <b>300,059건 / 6.9MB</b> 발생함. (Profiler, Unity 6000.3 에디터)</dd>
+<dt>문제</dt><dd>포션 조합식을 10만 회 조회하면 힙 할당이 <b>300,059건 / 6.9MB</b> 발생함. (Profiler, Unity 6000.3 에디터)</dd>
 <dt>원인</dt><dd>구조체 키에 <code>IEquatable&lt;T&gt;</code>가 없어, 조회 1회당 약 3건의 박싱이 발생함.</dd>
 <dt>해결</dt><dd>키에 <code>IEquatable&lt;T&gt;</code>와 <code>GetHashCode</code>를 구현함.</dd>
 <dt>결과</dt><dd>조합식 조회가 <b>할당 원인 목록에서 사라짐.</b> 100만 회로 늘려도 프레임 할당은 47건 / 7.2KB로, 조회 횟수에 비례해 늘지 않음.</dd>
@@ -376,7 +376,7 @@ private static bool TryPrepareTarget(Collider collider, PotionTargetScope scope,
 </details>
 <h4 class="ts" id="seed-bug">트러블슈팅 · OBT 빌드 멀티에서만 월드 오브젝트가 맞지도, 주워지지도 않음</h4>
 <dl class="pdr">
-<dt>현상</dt><dd>싱글은 정상이고 오류 로그도 없음. 두 화면을 비교하니 <b>방장과 클라이언트의 배치 자체가 다름</b> = 시드가 다름</dd>
+<dt>문제</dt><dd>싱글은 정상이고 오류 로그도 없음. 두 화면을 비교하니 <b>방장과 클라이언트의 배치 자체가 다름</b> = 시드가 다름</dd>
 <dt>원인</dt><dd>게임 시작 직전 방장이 시드를 방 프로퍼티에 올리고 같은 프레임에 씬을 전환하도록 바뀜. 온라인의 <code>SetCustomProperties</code>는 서버를 거쳐 돌아와야 <b>보낸 방장 자신에게도</b> 반영되는데(오프라인은 즉시), 씬 로딩 중에는 메시지 처리가 멈춰 방장만 새 시드를 읽지 못함. 네트워크 번호는 양쪽 목록이 같아서 전체 동기화도 통과 → 같은 번호가 서로 다른 오브젝트를 가리키는데도 오류가 나지 않았음</dd>
 <dt>해결</dt><dd>방장은 자기가 정한 시드를 기억해 같은 방 안에서는 그 값을 먼저 사용. <code>WorldSeed</code> 한 곳만 수정, 수정 후 2클라이언트에서 같은 배치 확인</dd>
 <dt>교훈</dt><dd>오프라인 모드는 "즉시 반영"이라 순서 문제를 가림</dd>
@@ -457,7 +457,7 @@ private static bool TryGetLocalRoll(out int seed)
 
 <section>
 <h2>4. 트러블슈팅 모아 보기</h2>
-<p class="hint">각 기능 설명 바로 아래에 있다. 누르면 해당 위치로 이동한다.</p>
+<p class="hint">각 기능 설명 바로 아래에 있음. 누르면 해당 위치로 이동.</p>
 <ul>
 <li><a href="#seed-bug"><b>OBT 멀티에서만 월드 오브젝트가 어긋남</b></a> (⑦ 배치)</li>
 <li><a href="#perf"><b>Profiler로 조합식 조회 할당 300,059건 제거</b></a> (① 데이터)</li>

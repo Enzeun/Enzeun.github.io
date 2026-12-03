@@ -256,7 +256,7 @@ public void RegisterPlayerData(int actorNr, PlayerDataObserver playerDataObserve
 <h2>4. 트러블슈팅</h2>
 <h3>PhotonView ViewID 중복으로 매니저가 파괴됨</h3>
 <dl class="pdr">
-<dt>현상</dt><dd>게임 종료 후 타이틀 씬으로 돌아가면 <code>DontDestroyOnLoad</code> 싱글턴 매니저가 파괴됨.</dd>
+<dt>문제</dt><dd>게임 종료 후 타이틀 씬으로 돌아가면 <code>DontDestroyOnLoad</code> 싱글턴 매니저가 파괴됨.</dd>
 <dt>원인</dt><dd>이미 살아 있는 매니저의 PhotonView와 타이틀 씬에 배치된 PhotonView의 ViewID가 중복됨.</dd>
 <dt>해결</dt><dd>타이틀 진입 전 전용 초기화 씬에서 매니저를 생성하고, 이후 초기화 씬에 다시 들어가지 않도록 씬 흐름을 수정함. 이후 전체 씬의 PhotonView ID를 재조정함.</dd>
 <dt>교훈</dt><dd>씬을 넘나드는 네트워크 객체는 "어느 씬에서 한 번만 생성되는가"를 먼저 설계해야 함.</dd>
