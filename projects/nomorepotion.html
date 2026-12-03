@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NoMorePotion | 김현준 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../assets/detail.css?v=20261203c">
+<link rel="stylesheet" href="../assets/detail.css?v=20261203d">
 <link rel="stylesheet" href="../assets/gallery.css?v=20261202">
 <link rel="stylesheet" href="../assets/link-icons.css">
 <script src="../assets/gallery.js?v=20261202" defer></script>
@@ -171,7 +171,7 @@ public struct PotionRecipeSet : IEquatable&lt;PotionRecipeSet&gt;
 <h3 id="modules">③ 효과 모듈 구조 (포션 · 함정 · 버프 공통)</h3>
 <p>포션, 함정 키워드, 버프/디버프를 각각 따로 만들지 않고 <b>효과 부품 10종을 조합하는 하나의 구조</b>로 설계했다. 포션과 함정 키워드는 같은 포션 효과 부품을 쓰고, 그중 "상태 부여" 부품이 버프/디버프 SO로 이어진다. 기획 시트의 효과 문장도 이 부품으로 자동 변환된다(①).</p>
 <div class="compose" role="figure" aria-label="효과 모듈 구조 예시">
-<p class="compose-lead">효과 부품 = 한 가지 일만 하는 작은 데이터. 포션·함정·버프는 이 부품을 골라 담은 목록이다. <span class="compose-ex">(실제 게임 데이터 예시)</span></p>
+<p class="compose-lead">실제 게임 데이터 예시. <b>같은 색 = 같은 종류의 부품</b>이다.</p>
 <div class="so">
 <div class="so-h"><span class="so-tag">포션</span>으랏차 포션 (소)</div>
 <div class="parts"><span class="part p-status">상태 부여 · 튼튼이 20% · 120초</span><span class="part p-gauge">게이지 · 수분 +5%</span><span class="part p-gauge">게이지 · 포만감 +5%</span></div>
@@ -185,6 +185,20 @@ public struct PotionRecipeSet : IEquatable&lt;PotionRecipeSet&gt;
 <div class="so-h"><span class="so-tag">함정 키워드</span>건조</div>
 <div class="parts"><span class="part p-gauge">게이지 · 수분 −25%</span></div>
 <p class="so-note">포션과 <b>똑같은 "게이지" 부품</b>을 재사용. 함정용 코드가 따로 없음</p>
+</div>
+<div class="so">
+<div class="so-h"><span class="so-tag">생존 상태</span>정신력 최저 단계</div>
+<p class="so-note so-note-top">정신력이 바닥나면 디버프 4개가 함께 걸린다. 그중 2개:</p>
+<div class="so so-sub">
+<div class="so-h"><span class="so-tag">디버프</span>멍청함</div>
+<div class="parts"><span class="part p-fail">제조 실패 확률 · 50%</span></div>
+<p class="so-note">이 부품 때문에 함정 포션이 만들어짐 (④)</p>
+</div>
+<div class="so so-sub">
+<div class="so-h"><span class="so-tag">디버프</span>죽어라</div>
+<div class="parts"><span class="part p-mod">수치 보정 · 이동속도 −90%</span><span class="part p-mod">수치 보정 · 시야 −90%</span></div>
+<p class="so-note">디버프 하나가 부품 여러 개를 가짐. 생존 상태도 포션과 같은 버프/디버프 데이터를 씀</p>
+</div>
 </div>
 <div class="catalog">
 <div><b>포션·함정이 쓰는 부품 6종</b><span>체력 · 게이지 · 상태 부여 · 마을 귀환 · 재해 소환 · 오브젝트 대미지</span></div>
