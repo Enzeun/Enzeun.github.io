@@ -37,14 +37,15 @@
 </header>
 
 <section>
-<h2>1. 요약</h2>
+<h2>1. 핵심 요약</h2>
+<p class="hint">시간이 없다면 이 표만 확인. 항목을 누르면 해당 설명으로 이동.</p>
 <div class="tablewrap"><table class="strengths">
 <thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
 <tbody>
-<tr><td>턴 상태 머신</td><td>전투 단계마다 가능한 행동이 달라, 턴 상태를 13개 enum의 상태 머신으로 정의</td><td>어느 단계에서 무엇이 가능한지 코드에서 바로 보임</td></tr>
-<tr><td>행동 예약 큐</td><td>"등록 순서 = 실행 순서"라는 규칙에 맞춰 Skill / Enemy 행동을 FIFO Queue로 관리</td><td>예약한 순서대로 실행되는 것이 구조로 보장됨</td></tr>
-<tr><td>팀원 기능 통합 (팀장)</td><td>팀장으로 시스템 경계를 나누고, TurnManager에서 호출 순서·데이터 전달·UI를 연결</td><td>5일 안에 전투 루프 완성</td></tr>
-<tr><td>5일 일정에 맞춘 설계</td><td>일부러 TurnManager 중심 구조를 선택하고, 확장 시 분리 계획을 문서로 남김</td><td>단기 완성과 확장 경로를 모두 확보</td></tr>
+<tr><td><a href="#turn-state">턴 상태 머신</a></td><td>전투 단계마다 가능한 행동이 달라, 턴 상태를 13개 enum의 상태 머신으로 정의</td><td>어느 단계에서 무엇이 가능한지 코드에서 바로 보임</td></tr>
+<tr><td><a href="#queue">행동 예약 큐</a></td><td>"등록 순서 = 실행 순서"라는 규칙에 맞춰 Skill / Enemy 행동을 FIFO Queue로 관리</td><td>예약한 순서대로 실행되는 것이 구조로 보장됨</td></tr>
+<tr><td><a href="#lead">팀원 기능 통합 (팀장)</a></td><td>팀장으로 시스템 경계를 나누고, TurnManager에서 호출 순서·데이터 전달·UI를 연결</td><td>5일 안에 전투 루프 완성</td></tr>
+<tr><td><a href="#retro">5일 일정에 맞춘 설계</a></td><td>일부러 TurnManager 중심 구조를 선택하고, 확장 시 분리 계획을 문서로 남김</td><td>단기 완성과 확장 경로를 모두 확보</td></tr>
 </tbody></table></div>
 </section>
 
@@ -65,7 +66,7 @@
 <section>
 <h2>3. 핵심 구현</h2>
 
-<h3>① 턴 상태 머신</h3>
+<h3 id="turn-state">① 턴 상태 머신</h3>
 <dl class="pdr">
 <dt>문제</dt><dd>전투 단계마다 허용되는 입력과 행동이 다름 (계획 중에는 스킬 선택, 실행 중에는 입력 차단).</dd>
 <dt>판단</dt><dd>단계를 enum 상태로 정의하고, <code>GoToStep()</code> 한 곳에서만 전환함.</dd>
@@ -90,7 +91,7 @@ private void GoToStep(TurnState state)
 }</code></pre>
 </details>
 
-<h3>② Skill Queue / Enemy Queue</h3>
+<h3 id="queue">② Skill Queue / Enemy Queue</h3>
 <ul>
 <li>스킬은 등록 순서가 곧 실행 순서이므로 FIFO <code>Queue</code>를 선택했다: 선택 → 코스트 확인 → <code>TurnData</code> 생성 → Enqueue → 턴 종료 → Dequeue → 실행</li>
 <li>남은 코스트가 있으면 계속 계획하고, 없으면 턴 종료 버튼을 활성화한다.</li>
@@ -136,6 +137,8 @@ private void PlayNextSkill()
 </div>
 
 <h3>③ 전투 UI 연동</h3>
+<p>HP 바, 스킬·턴 종료 버튼, 피격 피드백, 대상 표시를 전투 상태에 맞춰 갱신했다.</p>
+<details class="more"><summary>자세히 (UI별 구현 표)</summary>
 <table>
 <thead><tr><th>UI</th><th>구현 내용</th></tr></thead>
 <tbody>
@@ -145,17 +148,8 @@ private void PlayNextSkill()
 <tr><td>Damage Feedback</td><td>피격 시 카메라·HP Bar 흔들림, 대미지 수치 표시</td></tr>
 <tr><td>Target Indicator</td><td>대상 선택 시 원기둥 형태로 시각화</td></tr>
 </tbody></table>
-
-<h3>④ 팀장으로서의 통합</h3>
-<ul>
-<li>담당 영역과 연결 지점(누가 무엇을 호출하고 어떤 데이터를 넘기는가)을 먼저 정한 뒤 병렬로 개발했다.</li>
-<li>Player / Skill / Enemy / UI를 TurnManager에서 연결하고, Git 통합과 충돌 조정, 빌드 검증, 일정 관리를 맡았다.</li>
-</ul>
-</section>
-
-<section>
-<h2>4. 트러블슈팅</h2>
-<h3>빌드에서만 초기 UI가 표시되지 않음</h3>
+</details>
+<h4 class="ts" id="ts-build-ui">트러블슈팅 · 빌드에서만 초기 UI가 표시되지 않음</h4>
 <dl class="pdr">
 <dt>문제</dt><dd>에디터에서는 정상인데, 빌드에서는 첫 씬 진입 시 UI가 표시되지 않고 진행이 멈춤.</dd>
 <dt>원인</dt><dd>초기화 과정과 UI 출력 시점이 겹침.</dd>
@@ -178,9 +172,23 @@ private IEnumerator WaitForStartGame()
     yield return waitHalfSec;
 }</code></pre>
 </details>
+
+<h3 id="lead">④ 팀장으로서의 통합</h3>
+<ul>
+<li>담당 영역과 연결 지점(누가 무엇을 호출하고 어떤 데이터를 넘기는가)을 먼저 정한 뒤 병렬로 개발했다.</li>
+<li>Player / Skill / Enemy / UI를 TurnManager에서 연결하고, Git 통합과 충돌 조정, 빌드 검증, 일정 관리를 맡았다.</li>
+</ul>
 </section>
 
 <section>
+<h2>4. 트러블슈팅 모아 보기</h2>
+<p class="hint">각 기능 설명 바로 아래에 있음. 누르면 해당 위치로 이동.</p>
+<ul>
+<li><a href="#ts-build-ui">빌드에서만 초기 UI가 표시되지 않음</a> (③ 전투 UI)</li>
+</ul>
+</section>
+
+<section id="retro">
 <h2>5. 한계와 회고</h2>
 <p class="note">복잡한 구조를 만드는 것보다, 프로젝트의 규모와 제약에 맞는 적정 복잡도를 고르는 것이 중요하다는 걸 배웠다.</p>
 <ul>

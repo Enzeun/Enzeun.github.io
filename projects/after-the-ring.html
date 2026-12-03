@@ -38,13 +38,14 @@
 </header>
 
 <section>
-<h2>1. 요약</h2>
+<h2>1. 핵심 요약</h2>
+<p class="hint">시간이 없다면 이 표만 확인. 항목을 누르면 해당 설명으로 이동.</p>
 <div class="tablewrap"><table class="strengths">
 <thead><tr><th>항목</th><th>근거</th><th>결과</th></tr></thead>
 <tbody>
-<tr><td>프레임워크 원본 수정 최소화</td><td>프레임워크 원본 수정은 Objective 완료 처리 1곳으로 한정하고 수정 위치에 <code>// [ENZEUN 추가]</code> 표시. 나머지는 이벤트를 구독하는 독립 컴포넌트</td><td>프레임워크를 업데이트할 때 충돌하는 지점이 한 곳뿐</td></tr>
-<tr><td>인스펙터에서 기믹 조립</td><td>런타임 이벤트 바인더 5종: 중복 바인딩 방지, 일회성 실행, 파괴 시 해제</td><td>문·아이템·조명·목표·암전을 인스펙터에서 연결해 연출 제작</td></tr>
-<tr><td>UniTask 연출 시퀀스</td><td>자막·암전·텔레포트를 UniTask로 연결, 코루틴 0개, 파괴 시 취소 토큰</td><td>입력 잠금과 해제까지 포함한 연출 흐름</td></tr>
+<tr><td><a href="#ts-objective">프레임워크 원본 수정 최소화</a></td><td>프레임워크 원본 수정은 Objective 완료 처리 1곳으로 한정하고 수정 위치에 <code>// [ENZEUN 추가]</code> 표시. 나머지는 이벤트를 구독하는 독립 컴포넌트</td><td>프레임워크를 업데이트할 때 충돌하는 지점이 한 곳뿐</td></tr>
+<tr><td><a href="#binding">인스펙터에서 기믹 조립</a></td><td>런타임 이벤트 바인더 5종: 중복 바인딩 방지, 일회성 실행, 파괴 시 해제</td><td>문·아이템·조명·목표·암전을 인스펙터에서 연결해 연출 제작</td></tr>
+<tr><td><a href="#subtitle">UniTask 연출 시퀀스</a></td><td>자막·암전·텔레포트를 UniTask로 연결, 코루틴 0개, 파괴 시 취소 토큰</td><td>입력 잠금과 해제까지 포함한 연출 흐름</td></tr>
 <tr><td>1인 출시</td><td>1인으로 기획부터 빌드, 7개 언어 현지화, 빌드 크기 분석 도구 제작</td><td>itch.io 출시</td></tr>
 </tbody></table></div>
 </section>
@@ -63,12 +64,14 @@
 <section>
 <h2>3. 핵심 구현</h2>
 
-<h3>① 런타임 이벤트 바인딩</h3>
+<h3 id="binding">① 런타임 이벤트 바인딩</h3>
 <dl class="pdr">
 <dt>문제</dt><dd>UHFPS는 인스펙터 기반 이벤트 연결만 지원해서, "이 자막이 끝난 뒤 문을 열면" 같은 조건부 반응을 만들기 어려웠음.</dd>
 <dt>판단</dt><dd>원본 컴포넌트를 고치지 않고, 기존 이벤트에 런타임에 리스너를 붙였다 떼는 바인더를 따로 둠.</dd>
 <dt>결과</dt><dd>바인더 5종이 같은 규칙을 따름. <code>isBound</code>로 중복 바인딩을 막고, <code>triggerOnce</code>면 한 번 실행 후 스스로 해제하며, 바인딩된 채로 파괴되면 <code>OnDestroy</code>에서 해제함.</dd>
 </dl>
+<figure class="narrow"><img src="../assets/afterthering-binding.webp" alt="런타임 이벤트 바인딩을 이용한 암전 전환" loading="lazy"><figcaption>바인더로 암전(눈 감기)과 텔레포트를 묶은 장면 전환</figcaption></figure>
+<details class="more"><summary>자세히 (바인더 5종 표 포함)</summary>
 <table>
 <thead><tr><th>컴포넌트</th><th>바인딩 대상</th></tr></thead>
 <tbody>
@@ -78,6 +81,7 @@
 <tr><td><code>ObjectiveCompleteRuntimeBinder</code></td><td>Objective Complete</td></tr>
 <tr><td><code>EyeBlinkEventBinder</code></td><td>Eyes Close / Open</td></tr>
 </tbody></table>
+</details>
 <details class="code"><summary>코드: DynamicObjectEventBinder</summary>
 <pre><code>public void BindOpen()
 {
@@ -105,14 +109,26 @@ private void OnDestroy()
     RemoveBoundEvent();
 }</code></pre>
 </details>
-<figure class="narrow"><img src="../assets/afterthering-binding.webp" alt="런타임 이벤트 바인딩을 이용한 암전 전환" loading="lazy"><figcaption>바인더로 암전(눈 감기)과 텔레포트를 묶은 장면 전환</figcaption></figure>
+<h4 class="ts" id="ts-objective">트러블슈팅 · Objective 완료가 중복으로 발생</h4>
+<dl class="pdr">
+<dt>문제</dt><dd>목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생함.</dd>
+<dt>원인</dt><dd>완료 처리 과정에 Objective / SubObjective의 완료 상태 검증이 없었음.</dd>
+<dt>판단</dt><dd>상태 검증은 <code>ObjectiveManager</code> 내부 처리 순서 안에 있어야 해서, 이 프로젝트에서 유일하게 <b>원본을 직접 수정</b>함. 수정 위치 4곳에 <code>// [ENZEUN 추가]</code> 주석을 남겨, 프레임워크를 업데이트할 때 추적할 수 있게 함.</dd>
+<dt>해결</dt><dd>완료 상태를 먼저 확인해 건너뛰고, 전체 SubObjective가 완료되었을 때만 완료 이벤트를 발생시킴.</dd>
+</dl>
+<figure class="narrow"><img src="../assets/afterthering-objective.webp" alt="Objective 중복 완료 문제" loading="lazy"><figcaption>문제 재현: 목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생</figcaption></figure>
+<pre class="solo"><code>if (data.IsCompleted.Value) return;        // [ENZEUN 추가] 완료된 목표는 건너뛰기
+...
+if (subData.IsCompleted.Value) continue;   // [ENZEUN 추가] 이미 완료된 세부 목표 건너뛰기</code></pre>
 
-<h3>② 자막 시스템</h3>
+<h3 id="subtitle">② 자막 시스템</h3>
 <ul>
 <li><code>SubtitleAsset</code>(SO, 현지화 문자열과 표시 시간) → <code>SubtitleTrigger</code>(자막 목록, 시작 전후 대기, 이동·시점 잠금, 종료 이벤트) → <code>SubtitleManager</code>(표시 연출)</li>
 <li>DOTween <code>DOText</code>를 UniTask로 기다려 자막을 순서대로 재생하고, 오브젝트가 파괴되면 취소 토큰으로 중단한다.</li>
 <li>입력 잠금은 try/finally로 감싸서, 정상 종료든 취소든 반드시 풀리게 했다.</li>
 </ul>
+<figure class="narrow"><img src="../assets/afterthering-subtitle.webp" alt="Subtitle System" loading="lazy"><figcaption>UniTask 기반 자막 시퀀스와 입력 제어</figcaption></figure>
+<details class="more"><summary>자세히 (자막 재생 흐름)</summary>
 <ul class="flow">
 <li><div class="box"><b>TriggerSubtitles</b><span>호출</span></div></li>
 <li><div class="box"><b>시작 전 대기</b><span>매니저 확인</span></div></li>
@@ -121,18 +137,45 @@ private void OnDestroy()
 <li><div class="box"><b>입력 해제</b><span>finally</span></div></li>
 <li><div class="box"><b>OnSubtitlesFinished</b><span>후속 이벤트</span></div></li>
 </ul>
-<figure class="narrow"><img src="../assets/afterthering-subtitle.webp" alt="Subtitle System" loading="lazy"><figcaption>UniTask 기반 자막 시퀀스와 입력 제어</figcaption></figure>
+</details>
+<h4 class="ts" id="ts-input">트러블슈팅 · 자막과 다른 시스템의 입력 상태 충돌</h4>
+<dl class="pdr">
+<dt>문제</dt><dd>아이템 살펴보기(Examine)가 끝나자마자 자막이 시작되면, 자막이 건 입력 잠금이 풀려 버림.</dd>
+<dt>원인</dt><dd>여러 시스템이 같은 플레이어 입력 상태를 따로 바꾸면서, 실행 순서에 따라 Examine 종료의 "잠금 해제"가 자막의 "잠금"을 덮어씀.</dd>
+<dt>판단</dt><dd>프레임워크의 입력 구조를 바꾸는 근본 해결은 출시 일정 안에서 위험이 더 컸음. 그래서 <b>임시 해결</b>임을 알고 실행 순서만 분리하기로 선택함.</dd>
+<dt>해결</dt><dd>프레임워크의 입력 제어는 건드리지 않고, 자막 시작을 <code>UniTask.Delay</code>로 늦춰 실행 순서를 분리함.</dd>
+</dl>
+<p><b>의도한 순서</b></p>
+<ul class="flow">
+<li><div class="box"><b>Examine 종료</b></div></li>
+<li><div class="box"><b>UHFPS 입력 해제</b></div></li>
+<li><div class="box"><b>자막 시작</b><span>입력 잠금</span></div></li>
+</ul>
+<p><b>실제 순서</b></p>
+<ul class="flow">
+<li><div class="box"><b>Examine 종료</b></div></li>
+<li><div class="box"><b>자막 시작</b><span>입력 잠금</span></div></li>
+<li><div class="box"><b>UHFPS 입력 해제</b><span>자막의 잠금을 덮어씀</span></div></li>
+</ul>
+<pre class="solo"><code>await UniTask.Delay(TimeSpan.FromSeconds(delayBeforeSubtitles),
+                    cancellationToken: token);</code></pre>
 
 <h3>③ 암전 연출과 텔레포트</h3>
+<p>UHFPS의 EyeBlink 포스트 프로세스를 제어해 눈 감기 → 유지 → 눈 뜨기를 만들고, 시야가 가려진 순간에 텔레포트가 실행되도록 이벤트로 분리했다.</p>
+<figure class="narrow"><img src="../assets/afterthering-eyeblink-thumb.jpg" data-video="../assets/afterthering-eyeblink.mp4" alt="Eye Blink Controller" loading="lazy"><figcaption>눈 감기 → 유지 → 눈 뜨기</figcaption></figure>
+<details class="more"><summary>자세히</summary>
 <ul>
 <li><b>EyeBlinkController</b>: UHFPS의 EyeBlink 포스트 프로세스 볼륨을 제어해 눈 감기 → 유지 → 눈 뜨기를 구현했다. 평소에는 컴포넌트를 꺼서 <code>Update</code> 비용이 없고, 연출이 끝나면 스스로 꺼진다.</li>
 <li><code>OnEyesClosed</code> / <code>OnEyesOpened</code> 이벤트로, 시야가 가려진 순간에 다음 로직(텔레포트)이 실행되도록 분리했다.</li>
 <li><b>Teleport</b>: 요청(<code>TeleportTrigger</code>)과 처리(<code>TeleportManager</code>)를 나누고, 이동 중에는 <code>DragRigidbody</code>를 꺼서 물리 간섭으로 위치가 틀어지지 않게 했다.</li>
 </ul>
-<figure class="narrow"><img src="../assets/afterthering-eyeblink-thumb.jpg" data-video="../assets/afterthering-eyeblink.mp4" alt="Eye Blink Controller" loading="lazy"><figcaption>눈 감기 → 유지 → 눈 뜨기</figcaption></figure>
+</details>
 
 <h3>④ 이벤트 후 문을 닫고 잠그기</h3>
 <p>문이 열려 있으면 닫힘 애니메이션 종료 이벤트를 한 번만 구독한 뒤 문을 닫고, 닫힘이 끝나면 잠근 다음 <code>OnFinished</code>로 다음 이벤트를 연결한다. 애니메이션이 끝나기 전에 잠기는 문제와 리스너 중복 등록을 막았다.</p>
+<details class="more"><summary>화면 보기</summary>
+<figure class="narrow"><img src="../assets/afterthering-lockdoor.webp" alt="LockDoorAfterEvent" loading="lazy"><figcaption>특정 이벤트 후 문을 닫고 잠그는 기믹</figcaption></figure>
+</details>
 <details class="code"><summary>코드: LockDoorAfterEvent</summary>
 <pre><code>public void LockDoor()
 {
@@ -160,51 +203,24 @@ private void WaitForAnimation()
     FinishMethod();
 }</code></pre>
 </details>
-<figure class="narrow"><img src="../assets/afterthering-lockdoor.webp" alt="LockDoorAfterEvent" loading="lazy"><figcaption>특정 이벤트 후 문을 닫고 잠그는 기믹</figcaption></figure>
 
 <h3>⑤ NPC 시선 제어</h3>
 <p>NPC 정면과 플레이어 방향 사이의 수평 각도를 계산해, 시야각(70°) 안에 들어오면 <code>LookAtConstraint.weight</code>를 0 → 1로 보간한다. 강제 weight 모드를 두어, 연출 중 갑자기 고개를 돌리는 공포 연출에 활용했다.</p>
+<details class="more"><summary>화면 보기</summary>
 <figure class="narrow"><img src="../assets/afterthering-npc.webp" alt="NPC LookAt" loading="lazy"><figcaption>시야각 기반 NPC 시선 전환</figcaption></figure>
+</details>
 </section>
 
 <section>
-<h2>4. 트러블슈팅</h2>
-<h3>Objective 완료가 중복으로 발생</h3>
-<figure class="narrow"><img src="../assets/afterthering-objective.webp" alt="Objective 중복 완료 문제" loading="lazy"><figcaption>문제 재현: 목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생</figcaption></figure>
-<dl class="pdr">
-<dt>문제</dt><dd>목표를 달성한 뒤에도 다른 음식을 먹으면 "목표 달성"이 다시 발생함.</dd>
-<dt>원인</dt><dd>완료 처리 과정에 Objective / SubObjective의 완료 상태 검증이 없었음.</dd>
-<dt>판단</dt><dd>상태 검증은 <code>ObjectiveManager</code> 내부 처리 순서 안에 있어야 해서, 이 프로젝트에서 유일하게 <b>원본을 직접 수정</b>함. 수정 위치 4곳에 <code>// [ENZEUN 추가]</code> 주석을 남겨, 프레임워크를 업데이트할 때 추적할 수 있게 함.</dd>
-<dt>해결</dt><dd>완료 상태를 먼저 확인해 건너뛰고, 전체 SubObjective가 완료되었을 때만 완료 이벤트를 발생시킴.</dd>
-</dl>
-<pre class="solo"><code>if (data.IsCompleted.Value) return;        // [ENZEUN 추가] 완료된 목표는 건너뛰기
-...
-if (subData.IsCompleted.Value) continue;   // [ENZEUN 추가] 이미 완료된 세부 목표 건너뛰기</code></pre>
-
-<h3>자막과 다른 시스템의 입력 상태 충돌</h3>
-<p><b>의도한 순서</b></p>
-<ul class="flow">
-<li><div class="box"><b>Examine 종료</b></div></li>
-<li><div class="box"><b>UHFPS 입력 해제</b></div></li>
-<li><div class="box"><b>자막 시작</b><span>입력 잠금</span></div></li>
+<h2>4. 트러블슈팅 모아 보기</h2>
+<p class="hint">각 기능 설명 바로 아래에 있음. 누르면 해당 위치로 이동.</p>
+<ul>
+<li><a href="#ts-objective">Objective 완료가 중복으로 발생</a> (① 이벤트 바인딩)</li>
+<li><a href="#ts-input">자막과 다른 시스템의 입력 상태 충돌</a> (② 자막 시스템)</li>
 </ul>
-<p><b>실제 순서</b></p>
-<ul class="flow">
-<li><div class="box"><b>Examine 종료</b></div></li>
-<li><div class="box"><b>자막 시작</b><span>입력 잠금</span></div></li>
-<li><div class="box"><b>UHFPS 입력 해제</b><span>자막의 잠금을 덮어씀</span></div></li>
-</ul>
-<dl class="pdr">
-<dt>문제</dt><dd>아이템 살펴보기(Examine)가 끝나자마자 자막이 시작되면, 자막이 건 입력 잠금이 풀려 버림.</dd>
-<dt>원인</dt><dd>여러 시스템이 같은 플레이어 입력 상태를 따로 바꾸면서, 실행 순서에 따라 Examine 종료의 "잠금 해제"가 자막의 "잠금"을 덮어씀.</dd>
-<dt>판단</dt><dd>프레임워크의 입력 구조를 바꾸는 근본 해결은 출시 일정 안에서 위험이 더 컸음. 그래서 <b>임시 해결</b>임을 알고 실행 순서만 분리하기로 선택함.</dd>
-<dt>해결</dt><dd>프레임워크의 입력 제어는 건드리지 않고, 자막 시작을 <code>UniTask.Delay</code>로 늦춰 실행 순서를 분리함.</dd>
-</dl>
-<pre class="solo"><code>await UniTask.Delay(TimeSpan.FromSeconds(delayBeforeSubtitles),
-                    cancellationToken: token);</code></pre>
 </section>
 
-<section>
+<section id="retro">
 <h2>5. 한계와 회고</h2>
 <ul>
 <li><b>입력 잠금의 주인이 없음</b>: 여러 시스템이 입력을 잠그고 푸는 구조는 그대로이고, 지금은 실행 시점만 나눠 두었다. 다음에는 잠금 요청을 우선순위와 함께 모아 한 곳에서 판정하는 구조로 바꾸겠다.</li>
