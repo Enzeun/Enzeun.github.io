@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>플레이 기록 | 김현준 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/detail.css?v=20261203d">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.wrap{max-width:1040px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px;padding:0;list-style:none}
+.stats li{margin:0;padding:10px 16px;background:var(--surface);border-radius:6px;font-size:.88rem;color:var(--mute)}
+.stats b{display:block;font-size:1.25rem;color:var(--ink)}
+
+/* 대표작: 큰 카드 */
+.feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:0 0 8px}
+.card{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:460/215;object-fit:cover;display:block;background:var(--tag)}
+.card .bd{padding:12px 14px 14px}
+.card h3{margin:0 0 2px;font-size:1.02rem}
+.card .meta{color:var(--mute);font-size:.84rem;margin:0 0 8px}
+.card p{margin:0;font-size:.9rem;line-height:1.6}
+.card .also{margin-top:8px;font-size:.82rem;color:var(--mute)}
+.card.txt .hero{aspect-ratio:460/215;display:flex;align-items:flex-end;padding:14px;font-weight:700;font-size:1.3rem;color:#fff}
+.hsr .hero{background:linear-gradient(135deg,#1d2a5c,#6a4fa8 60%,#c9a7ff)}
+.zzz .hero{background:linear-gradient(135deg,#111,#3b3b3b 55%,#d7f533)}
+
+/* 장르별 목록 */
+.cat h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cat h2 small{font-size:.85rem;font-weight:400;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px;margin:0 0 16px;padding:0;list-style:none}
+.list li{margin:0}
+.list a{display:flex;align-items:center;gap:10px;padding:4px;border-radius:4px;color:var(--ink);text-decoration:none}
+.list a:hover,.list a:focus-visible{background:var(--surface)}
+.list img{width:92px;height:35px;object-fit:cover;flex:none;border-radius:2px;background:var(--tag)}
+.list .n{flex:1;min-width:0;font-size:.9rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .h{flex:none;font-size:.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:var(--accent);color:var(--bg);font-size:.72rem;font-weight:700;vertical-align:1px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.toc a{padding:4px 10px;border:1px solid var(--line);border-radius:6px;font-size:.85rem;color:var(--ink);text-decoration:none}
+.toc a:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="이동"><div class="wrap">
+<a class="home" href="index.html">← 김현준 포트폴리오</a>
+</div></nav>
+
+<main class="wrap">
+<header class="phead">
+<p class="kicker">Play Log</p>
+<h1>플레이 기록</h1>
+<p class="lead">만드는 사람이기 전에 오래 해 온 플레이어입니다. Steam 라이브러리와 HoYoverse 계정 기록을 그대로 옮겼습니다. (2026.12.18 기준)</p>
+<ul class="stats" id="stats"></ul>
+</header>
+
+<section>
+<h2>대표작</h2>
+<div class="feat">
+  <article class="card">
+    <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg" alt="Monster Hunter: World" loading="lazy">
+    <div class="bd"><h3>Monster Hunter: World</h3><p class="meta">PS 플래티넘 · 약 1,850시간 (PS 1,400 + Steam 454.7)</p>
+    <p>가장 오래 한 게임. PlayStation판은 모든 트로피를 모아 플래티넘을 달성했습니다. 몬스터마다 다른 패턴을 익히고 장비를 맞춰 다시 도전하는 사냥 루프.</p>
+    <p class="also">시리즈: Wilds 58.1시간 · Rise 18시간 · 고등학생 때 2nd · 3rd G 약 2,500시간 (기록 없음)</p></div>
+  </article>
+  <article class="card">
+    <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg" alt="DARK SOULS III" loading="lazy">
+    <div class="bd"><h3>DARK SOULS III</h3><p class="meta">194.7시간 · 도전 과제 36/43</p>
+    <p>패턴을 읽고 실패에서 배우는 소울류 전투.</p>
+    <p class="also">소울류: Sekiro 44.7시간 · CODE VEIN 36.4시간 · ELDEN RING 28시간</p></div>
+  </article>
+  <article class="card">
+    <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/268500/header.jpg" alt="XCOM 2" loading="lazy">
+    <div class="bd"><h3>XCOM 2</h3><p class="meta">116.6시간 · 도전 과제 57/88</p>
+    <p>턴제 전술. 턴 단위로 행동을 계획하는 전투는 직접 만든 <a href="projects/last-magician.html">Last Magician</a>의 턴제 전투와도 이어집니다.</p>
+    <p class="also">XCOM: Enemy Unknown 51.9시간 · 마블 미드나잇 선즈 45.7시간</p></div>
+  </article>
+  <article class="card">
+    <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg" alt="BIOHAZARD RE:4" loading="lazy">
+    <div class="bd"><h3>바이오하자드 RE 시리즈</h3><p class="meta">4편 합계 69.1시간</p>
+    <p>RE:2 · RE:3 · RE:4 · requiem. 공포게임 채널을 운영하고 공포게임 <a href="projects/after-the-ring.html">After the Ring</a>을 만든 배경입니다.</p>
+    <p class="also">RE:4 23.1시간 · RE:3 15.7시간 · RE:2 15.3시간 · requiem 15시간</p></div>
+  </article>
+  <article class="card">
+    <img src="https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" alt="Stardew Valley" loading="lazy">
+    <div class="bd"><h3>Stardew Valley</h3><p class="meta">240.7시간 · 도전 과제 24/49</p>
+    <p>농사, 채집, 관계가 하루 단위로 맞물리는 생활 시뮬레이션.</p></div>
+  </article>
+</div>
+</section>
+
+<section>
+<h2>HoYoverse</h2>
+<div class="feat">
+  <article class="card txt hsr">
+    <div class="hero">붕괴: 스타레일</div>
+    <div class="bd"><h3>붕괴: 스타레일</h3><p class="meta">레벨 70 · 활동 1,333일</p>
+    <p>캐릭터 64 · 업적 1,280 · 보물상자 1,822</p></div>
+  </article>
+  <article class="card txt zzz">
+    <div class="hero">젠레스 존 제로</div>
+    <div class="bd"><h3>젠레스 존 제로</h3><p class="meta">레벨 60 · 활동 898일</p>
+    <p>에이전트 46 · 업적 624 · 「Bangboo」 43</p></div>
+  </article>
+</div>
+</section>
+
+<section>
+<h2>Steam 전체 목록</h2>
+<p class="hint" style="color:var(--mute);font-size:.9rem">플레이 기록이 있는 게임만, 장르별로 플레이 시간 순서입니다. 누르면 Steam 상점 페이지로 이동합니다.</p>
+<nav class="toc" id="toc" aria-label="장르"></nav>
+</section>
+<div id="cats"></div>
+</main>
+
+<script>
+// [Steam 앱 ID, 이름, 플레이 시간(시간)]. 방송 도구(VTube Studio, Animaze, VRoid Studio)는 게임이 아니라서 뺐습니다.
+var CATS = [
+['horror','공포',[
+[2310700,'Shadow Corridor 2 雨ノ四葩',19.3],[2106840,'PARANORMASIGHT: The Seven Mysteries of Honjo',15.6],[1693980,'Dead Space',14.3],[747660,"Five Nights at Freddy's: Security Breach",14.2],[466130,'화이트데이: 학교라는 이름의 미궁',12.9],[749840,'The Boogie Man',11.2],[2078040,'화이트데이 2: 거짓말하는 꽃 - 완결판',11.2],[594330,'Visage',10.8],[1119980,'In Sound Mind',10.2],[1781890,'더 코마 2B: 카타콤',9.9],[732690,"FIVE NIGHTS AT FREDDY'S: HELP WANTED",9.8],[1966720,'Lethal Company',9.4],[1544020,'The Callisto Protocol',9.2],[1025250,'Shadow Corridor',8.5],[1045720,'The Coma 2: Vicious Sisters',8.4],[749890,'The Hanged Man',8.1],[1262350,'SIGNALIS',8],[739630,'Phasmophobia',7.9],[1310410,'Alone in the Dark',7.3],[1293160,'The Medium',7.3],[1996010,'Crow Country',6.9],[625980,'Yomawari: Midnight Shadows',6.8],[2414630,'Hollow Cocoon',6.6],[2206210,'GYLT',6.5],[600090,'The Coma: Recut',6.5],[2331330,'여귀교2: 자유로운 영혼의 길',6.2],[1376200,'KARMA: The Dark World',6.1],[1611430,'The Bridge Curse Road to Salvation',6],[2904890,'The Game of Sisyphus',5.7],[2638370,"Five Nights at Freddy's: Into the Pit",5.6],[1721470,'Poppy Playtime',5.5],[1322300,'이은날',5.1],[2600570,'종이 혼례복 5 후생극',4.9],[741250,'The Sand Man',4.9],[477870,'Yomawari: Night Alone',4.8],[736570,'The Crooked Man',4.7],[483980,'Mad Father',4.5],[2286770,'종이 혼례복4 붉은 실타래',4.4],[1623940,'Bramble: The Mountain King',4.2],[1939790,'종이 혼례복 3 원앙빚',4.1],[1879380,'종이 혼례복2 장령촌',4],[1257410,'Cat in the Box',3.9],[1190130,'아라하 : 이은도의 저주',3.8],[440880,'The Count Lucanor',3.8],[2793710,'Dollmare',3.8],[429720,'IMSCARED',3.7],[1829420,'비포 더 나이트',3.7],[2956820,'近畿霊務局',3.6],[1735950,'종이 혼례복',3.6],[975470,'Silver Chains',3.6],[1179080,'FAITH',3.5],[743390,'DISTRAINT 2',3.2],[938560,'INMOST',3.2],[2014690,'Shame Legacy',3.1],[2475490,'Mouthwashing',3],[1987080,'Inside the Backrooms',2.9],[2969160,'除邪(CHUXIE)',2.7],[323720,'Decay - The Mare',2.7],[555220,'Detention',2.7],[395170,'DISTRAINT: Deluxe Edition',2.5],[2506160,'Fears to Fathom - Ironbark Lookout',2.2],[2593900,'The Kidnap | 誘拐事件',2.2],[3311740,'The Cabin Factory',2],[2532430,'Supernormal',2],[2892000,"Witch's Doll",2],[250620,'Among the Sleep',1.8],[650700,'Yume Nikki',1.8],[2597210,'Welcome teacher',1.7],[2166640,'Family curse',1.6],[1206060,'Happy Game',1.6],[885810,"The Witch's House MV",1.5],[2419900,'Apartament 1406: Horror',1.5],[1978330,'Life Gallery',1.4],[2653790,'The Exit 8',1.4],[3382220,'OVERDOSE',1.4],[2796180,'SILENT BREATH',1.3],[2696400,'마법소녀 카와이 러블리 즈큥도큥 바큥부큥 루루핑',1.3],[1847120,'11층',1.3],[3077670,'Water Delivery',1.2],[1848520,'Fruit Salad',1.2],[2903560,'Platform 8',1.1],[740290,'Irony Of Nightmare',1.0],[1544540,'ALONE',0.8],[2496460,'Tatari: The Arrival',0.8],[407300,'The Last NightMary - A Lenda do Cabeça de Cuia',0.6],[2784970,'The Contact',0.5],[952070,'BIOHAZARD RESISTANCE',0.4],[2050650,'BIOHAZARD RE:4',23.1],[952060,'BIOHAZARD RE:3',15.7],[883710,'BIOHAZARD RE:2',15.3],[3764200,'BIOHAZARD requiem',15]
+]],
+['action','액션',[
+[582010,'Monster Hunter: World',454.7],[374320,'DARK SOULS™ III',194.7],[2246340,'Monster Hunter Wilds',58.1],[814380,'Sekiro™: Shadows Die Twice',44.7],[692850,'Bloodstained: Ritual of the Night',40.2],[379720,'DOOM',37],[678960,'CODE VEIN',36.4],[1147560,'Skul: The Hero Slayer',34],[1145350,'Hades II',28.7],[1245620,'ELDEN RING',28],[257850,'Hyper Light Drifter',28],[403640,'Dishonored 2',21.3],[242640,'Styx: Master of Shadows',20.8],[241930,'Middle-earth™: Shadow of Mordor™',20.6],[601150,'Devil May Cry 5',18.1],[1446780,'MONSTER HUNTER RISE',18],[203160,'Tomb Raider',15.3],[214560,'Mark of the Ninja',11],[1918450,'HunterX',10.8],[1562700,'산나비',10.2],[1364780,'Street Fighter 6',9.3],[3065170,'Monster Hunter Wilds: Ascendance Beta test',9.2],[107100,'Bastion',8.9],[894020,"Death's Door",8.8],[1196090,'Scars Above',8.6],[3489700,'스텔라 블레이드™',7.7],[349040,'NARUTO -나루토- 질풍전 나루티밋 스톰 4',3.2],[233130,'Shadow Warrior',1.4],[237930,'Transistor',0.8],[1145360,'Hades',0.7],[860950,'Mark of the Ninja: Remastered',0.7],[388410,'Darksiders II Deathinitive Edition',0.6],[1369630,'ENDER LILIES: Quietus of the Knights',0.3],[297130,'Titan Souls',0.3],[1249200,'Ghostrunner Demo',0.1]
+]],
+['rpg','RPG · 오픈 월드',[
+[292030,'The Witcher 3: Wild Hunt — Remastered',85],[990080,'호그와트 레거시',45],[271590,'Grand Theft Auto V 레거시',41.3],[24980,'Mass Effect 2 (2010)',27.7],[304530,'Agents of Mayhem',27.4],[740130,'테일즈 오브 어라이즈',27.2],[1091500,'Cyberpunk 2077',24.2],[475150,'Titan Quest Anniversary Edition',16.5],[738540,'Tales of Vesperia: Definitive Edition',9.4],[206420,'Saints Row IV',9.1],[239140,'Dying Light',9.1],[238010,"Deus Ex: Human Revolution - Director's Cut",3.4],[17460,'Mass Effect (2007)',1.1],[20900,'The Witcher: Enhanced Edition',1.0],[534380,'Dying Light 2: Reloaded Edition',0.6]
+]],
+['tactics','턴제 · 전략 · 덱빌딩',[
+[268500,'XCOM 2',116.6],[200510,'XCOM: Enemy Unknown',51.9],[368260,'마블 미드나잇 선즈',45.7],[1276790,'몰락한 왕: 리그 오브 레전드 이야기™',40.9],[2868840,'Slay the Spire 2',39.9],[921570,'옥토패스 트래블러',39.8],[1903340,'클레르 옵스퀴르: 33 원정대',37.2],[1188930,'크로노 아크',34.5],[1244090,'Sea of Stars: Sunset Edition',32.9],[601510,'Yu-Gi-Oh! Duel Links',26.6],[527230,'For The King',25.1],[1150440,'Aliens: Dark Descent',4.3],[1973710,'헤븐 번즈 레드',3.5],[1485590,'ENDLESS Dungeon™ - Definitive Edition',3.3],[249050,'Dungeon of the ENDLESS™',2.9],[210770,'Sanctum 2',2.5],[470310,'트러블슈터: 버려진 아이들',2.0],[282070,'This War of Mine',0.6]
+]],
+['multi','멀티플레이 · 슈터 · 생존',[
+[578080,'PUBG: BATTLEGROUNDS',101.2],[755790,'Ring of Elysium',65.4],[552500,'Warhammer: Vermintide 2',61.1],[1049590,'이터널 리턴',55.6],[460930,"Tom Clancy's Ghost Recon® Wildlands",53.7],[924970,'Back 4 Blood',32.4],[251570,'7 Days to Die',31.9],[945360,'Among Us',21],[1217060,'Gunfire Reborn',20.3],[1604030,'V Rising',20.2],[1531430,'파라곤: 디 오버프라임',19.3],[49520,'Borderlands 2',18.6],[1426210,'It Takes Two',14],[434650,'Lost Castle',13.6],[1549970,'Aliens: Fireteam Elite',13.1],[548430,'Deep Rock Galactic',11.5],[892970,'Valheim',10.1],[1840560,'Paragon: The Overprime Final Test',9.1],[1436990,'Feign',9],[1621690,'Core Keeper',8.6],[880940,'Pummel Party',7.8],[2073850,'THE FINALS',7.4],[322330,"Don't Starve Together",7.3],[2074930,'퍼스트 디센던트 Final Technical Test',6.9],[1816670,'GUNDAM EVOLUTION',6.4],[1237970,'Titanfall® 2',6.2],[1190340,'SUPER PEOPLE',5.9],[477160,'Human Fall Flat',5.1],[1144200,'Ready or Not',4.9],[204360,'Castle Crashers',4.8],[858820,'Tribes of Midgard',4.7],[3167020,'Escape from Duckov',4.6],[1487390,'ANVIL',4.6],[1979310,'VEILED EXPERTS FINAL BETA',4.1],[252490,'Rust',4.1],[962130,'Grounded',3.8],[1568590,'Goose Goose Duck',3.5],[275850,"No Man's Sky",3.2],[1435790,'방 탈출 시뮬레이터',2.8],[374040,'Portal Knights',2.5],[304390,'포 아너',2.4],[2078890,'Dark and Darker Playtest',2.2],[311690,'Enter the Gungeon',2.2],[377300,'Thunder Tier One',2.1],[560380,'MapleStory 2',2.0],[673750,'Super Bunny Man',2.0],[35720,'Trine 2',1.9],[2585120,'낙원: LAST PARADISE Playtest',1.6],[563560,'Alien Swarm: Reactive Drop',1.0],[108600,'Project Zomboid',0.9],[238460,'BattleBlock Theater',0.9],[632360,'Risk of Rain 2',0.6],[1330290,'READY AIM FIRE',0.5,'직접 개발'],[269210,'Hero Siege',0.5],[232090,'Killing Floor 2',0.4],[528230,'SYNTHETIK',0.3],[273350,'Evolve Stage 2',0.2],[1623730,'Palworld / 팰월드',0.1]
+]],
+['story','추리 · 스토리 · 퍼즐',[
+[413420,'Danganronpa 2: Goodbye Despair',30.1],[2128480,'스테퍼 케이스: 초능력 추리 어드벤처',18.9],[555950,'Danganronpa Another Episode: Ultra Despair Girls',16.6],[1967430,'Ghost Trick',12.9],[937170,"Otaku's Adventure",8.7],[251110,'INFRA',7.7],[787480,'Phoenix Wright: Ace Attorney Trilogy',6.1],[2020090,'공간을 먹는 악어',4.9],[1608230,'Planet of Lana',4.8],[1182620,'Impostor Factory',4.7],[1332010,'Stray',4.5],[1158720,'인과율',3.8],[2676840,'미제사건은 끝내야 하니까',3.7],[990630,'The Last Campfire',3.4],[1049410,'Superliminal',2.7],[1116580,'Shady Part of Me',2.2],[893720,'One Hand Clapping',2.2],[501300,'What Remains of Edith Finch',2],[1049280,'Pilgrims (필그림스)',1.1],[1056610,'Heal',1.0],[933860,'Discolored',0.9],[402040,'The Guest',0.7],[207690,'Botanicula (보타니큘라)',0.4],[688740,'Fractured Minds',0.3]
+]],
+['casual','캐주얼 · 리듬 · 기타',[
+[413150,'Stardew Valley',240.7],[1868140,'데이브 더 다이버',22.8],[960170,'DJMAX RESPECT V',6.2],[977950,'불과 얼음의 춤 (A Dance of Fire and Ice)',4.8],[1205450,'Turnip Boy Commits Tax Evasion',2.8],[313160,'Farming Simulator 15',2.2],[1551360,'Forza Horizon 5',2],[1450100,'LUNA',1.1],[386770,'Caladrius Blaze',0.6],[2608050,'Travellin Cats in Jingle Jam',0.3],[491130,'Red Trigger',0.3],[1704550,'TEST RE',0.2],[2687190,'100 Christmas Cats',0.2],[2097230,'Turnip Boy Robs a Bank',0.2],[2776810,'100 Ninja Cats',0.2],[2667970,'100 Asian Cats',0.1],[2803000,'100 Dino Cats',0.1],[2743080,'100 Capitalist Cats',0.1],[2803010,'100 Robo Cats',0.1],[1153430,'Love wish',0.1]
+]]
+];
+
+/** 시간 표기: 1시간 미만은 분으로 */
+function fmt(h){
+  if(h<1){return Math.max(1,Math.round(h*60))+'분';}
+  return (Math.round(h*10)/10)+'시간';
+}
+/** 최근 게임은 작은 캡슐 이미지가 없어서 헤더 이미지로 한 번 더 시도하고, 그래도 없으면 빈칸으로 둠 */
+function imgFallback(img){
+  if(img.src.indexOf('capsule_184x69')>=0){img.src=img.src.replace('capsule_184x69','header');return;}
+  img.onerror=null; img.style.visibility='hidden';
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
+}
+
+var all=0, sum=0, toc='', html='';
+CATS.forEach(function(c){
+  var list=c[2].slice().sort(function(a,b){return b[2]-a[2];});
+  var t=0; list.forEach(function(g){t+=g[2];});
+  all+=list.length; sum+=t;
+  toc+='<a href="#'+c[0]+'">'+c[1]+' '+list.length+'</a>';
+  html+='<section class="cat" id="'+c[0]+'"><h2>'+c[1]+'<small>'+list.length+'개 · '+Math.round(t)+'시간</small></h2><ul class="list">';
+  list.forEach(function(g){
+    var img='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/'+g[0]+'/capsule_184x69.jpg';
+    html+='<li><a href="https://store.steampowered.com/app/'+g[0]+'/" target="_blank" rel="noopener" title="'+esc(g[1])+'">'
+      +'<img src="'+img+'" alt="" loading="lazy" onerror="imgFallback(this)">'
+      +'<span class="n">'+esc(g[1])+(g[3]?'<span class="badge">'+esc(g[3])+'</span>':'')+'</span>'
+      +'<span class="h">'+fmt(g[2])+'</span></a></li>';
+  });
+  html+='</ul></section>';
+});
+document.getElementById('toc').innerHTML=toc;
+document.getElementById('cats').innerHTML=html;
+var horror=CATS[0][2].length;
+document.getElementById('stats').innerHTML=
+  '<li><b>346</b>Steam 보유</li>'
+ +'<li><b>'+all+'</b>플레이한 게임</li>'
+ +'<li><b>'+Math.round(sum).toLocaleString()+'시간</b>Steam 플레이 합계</li>'
+ +'<li><b>'+horror+'</b>공포게임</li>'
+ +'<li><b>1,333일</b>스타레일 활동</li>';
+</script>
+</body>
+</html>
