@@ -33,11 +33,15 @@
 .cat h2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .cat h2 small{font-size:.85rem;font-weight:400;color:var(--mute)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px;margin:0 0 16px;padding:0;list-style:none}
-.list li{margin:0}
+.list li{margin:0;display:flex;align-items:center;gap:4px}
+.list li>a.g{flex:1;min-width:0}
 .list a{display:flex;align-items:center;gap:10px;padding:4px;border-radius:4px;color:var(--ink);text-decoration:none}
 .list a:hover,.list a:focus-visible{background:var(--surface)}
 .list img{width:92px;height:35px;object-fit:cover;flex:none;border-radius:2px;background:var(--tag)}
 .list .n{flex:1;min-width:0;font-size:.9rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 유튜브에 플레이 영상이 있는 게임: 오른쪽 끝의 작은 영상 링크 */
+.list a.yt{flex:none;padding:3px 7px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;font-weight:700;color:#c4302b;gap:0}
+.list a.yt:hover,.list a.yt:focus-visible{border-color:#c4302b;background:transparent}
 .list .h{flex:none;font-size:.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:3px;background:var(--accent);color:var(--bg);font-size:.72rem;font-weight:700;vertical-align:1px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
@@ -113,7 +117,7 @@
 
 <section>
 <h2>Steam 전체 목록</h2>
-<p class="hint" style="color:var(--mute);font-size:.9rem">플레이 기록이 있는 게임만, 장르별로 플레이 시간 순서입니다. 누르면 Steam 상점 페이지로 이동합니다.</p>
+<p class="hint" style="color:var(--mute);font-size:.9rem">플레이 기록이 있는 게임만, 장르별로 플레이 시간 순서입니다. 누르면 Steam 상점 페이지로 이동합니다. <b style="color:#c4302b">▶ 영상</b>은 공포게임 채널 <a href="https://www.youtube.com/@G_Enzeun" target="_blank" rel="noopener">언즌</a>에 올린 플레이 영상입니다.</p>
 <nav class="toc" id="toc" aria-label="장르"></nav>
 </section>
 <div id="cats"></div>
@@ -145,6 +149,29 @@ var CATS = [
 ]]
 ];
 
+// 유튜브 채널 '언즌'에서 플레이 영상을 올린 게임. v: 영상 하나, p: 재생목록
+var YT = {
+3764200:'p:PLQAGnqPXk2_-duu7vv9H-iSuWxxe5f6PC',883710:'p:PLQAGnqPXk2_8O_viiffIqsctT0-hmRjEz',2050650:'p:PLQAGnqPXk2_8oFTOjtTq22OfEcJjlZTn0',
+2638370:'p:PLQAGnqPXk2_8teBvmY9Y1ahQqeyJtKAiq',1966720:'p:PLQAGnqPXk2_9zbIAbUKV65gt3wO6wHb7q',2414630:'p:PLQAGnqPXk2_-2_6oCdL-m8Lbydv743v-9',
+1562700:'p:PLQAGnqPXk2_-65SzGOJtB6n1Jt77aFhwr',
+1735950:'v:4GZtczLiYts',1879380:'v:v19yWbXXaFI',1939790:'v:y35R8u6Az7s',2286770:'v:5zU47QlBhMw',2600570:'v:h897hRpceOA',
+600090:'v:VV8GZoKmNKg',1045720:'v:VoAqWKOgYrM',2956820:'v:rEIzOYXDFbI',1544540:'v:Szl752keoLY',1158720:'v:_Jm_uqK1gXo',
+3311740:'v:45YSS-qFvIM',1847120:'v:LEzGNwp7tr4',3382220:'v:p3aNg8rOQxc',673750:'v:ErHf3z_TZRI',2653790:'v:Ylfeu7ipr6I',
+1179080:'v:KhDdTBgnDWw',2903560:'v:hiPcAyECPUk',732690:'v:0VDihjERqIc',2793710:'v:Lj1bFp3rTfc',2475490:'v:7_AA_2XYURY',
+2506160:'v:T2jNk-HviBE',2696400:'v:uHfTKdlYALs',594330:'v:HKu7eyO9hco',1322300:'v:emk3yOifrMM',2331330:'v:IIqjCdRXf7c',
+2904890:'v:yG19MnH_9IY',2310700:'v:oyxyxEvDg6E',477870:'v:Bwlxyfqo19I',2784970:'v:eP4xcmzb2gc',736570:'v:9dz_SKkXWxI',
+1721470:'v:tu61autLqCQ',2676840:'v:I-kTw5oVR88',1848520:'v:CQ5bBZMiDZw',885810:'v:LhKaILkYD58',323720:'v:c64Gj844d68',
+1293160:'v:iy-zFn-rx0M',250620:'v:daHUUM0c8aY',2593900:'v:mhwC4hCrBdY',990630:'v:_LcGXEAv2Bk',1205450:'v:O-1yk4WMtAo',
+395170:'v:HjSWaL7b49U',938560:'v:kXsqti302Fs',1206060:'v:Ji5l7LDLyE4',1693980:'v:MoyMuxN466c',2206210:'v:34bztZxaPME',
+1244090:'v:-Zd7mB8Bv9Q',1196090:'v:SUXbbnIXWlM',1237970:'v:qvK-ej5DuSs',1257410:'v:-2KLYzpNToQ',483980:'v:Dz_zG3mCLsY',
+740290:'v:gmEeR_u6Xk0',1608230:'v:Frbi8bmOIjE',1056610:'v:ER4BFhD8kvY'
+};
+/** 영상 주소: 재생목록이면 목록 페이지, 아니면 영상 하나 */
+function ytUrl(code){
+  if(code.charAt(0)==='p'){return 'https://www.youtube.com/playlist?list='+code.slice(2);}
+  return 'https://youtu.be/'+code.slice(2);
+}
+
 /** 시간 표기: 1시간 미만은 분으로 */
 function fmt(h){
   if(h<1){return Math.max(1,Math.round(h*60))+'분';}
@@ -168,10 +195,12 @@ CATS.forEach(function(c){
   html+='<section class="cat" id="'+c[0]+'"><h2>'+c[1]+'<small>'+list.length+'개 · '+Math.round(t)+'시간</small></h2><ul class="list">';
   list.forEach(function(g){
     var img='https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/'+g[0]+'/capsule_184x69.jpg';
-    html+='<li><a href="https://store.steampowered.com/app/'+g[0]+'/" target="_blank" rel="noopener" title="'+esc(g[1])+'">'
+    html+='<li><a class="g" href="https://store.steampowered.com/app/'+g[0]+'/" target="_blank" rel="noopener" title="'+esc(g[1])+'">'
       +'<img src="'+img+'" alt="" loading="lazy" onerror="imgFallback(this)">'
       +'<span class="n">'+esc(g[1])+(g[3]?'<span class="badge">'+esc(g[3])+'</span>':'')+'</span>'
-      +'<span class="h">'+fmt(g[2])+'</span></a></li>';
+      +'<span class="h">'+fmt(g[2])+'</span></a>'
+      +(YT[g[0]]?'<a class="yt" href="'+ytUrl(YT[g[0]])+'" target="_blank" rel="noopener" title="'+esc(g[1])+' 플레이 영상">▶ 영상</a>':'')
+      +'</li>';
   });
   html+='</ul></section>';
 });
@@ -183,6 +212,7 @@ document.getElementById('stats').innerHTML=
  +'<li><b>'+all+'</b>플레이한 게임</li>'
  +'<li><b>'+Math.round(sum).toLocaleString()+'시간</b>Steam 플레이 합계</li>'
  +'<li><b>'+horror+'</b>공포게임</li>'
+ +'<li><b>'+Object.keys(YT).length+'</b>영상으로 만든 게임</li>'
  +'<li><b>1,333일</b>스타레일 활동</li>';
 </script>
 </body>
